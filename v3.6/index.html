@@ -900,7 +900,31 @@
 <script>/* 同じサイトのv4系と保存先を分ける。初回だけ、v4系のセーブをコピーして引き継ぐ */
 (function(){var P='v36:';function box(get){return {getItem:function(k){return get().getItem(P+k);},setItem:function(k,v){get().setItem(P+k,v);},removeItem:function(k){get().removeItem(P+k);}};}
 window.V36LS=box(function(){return window['local'+'Storage'];});window.V36SS=box(function(){return window['session'+'Storage'];});
-try{var L=window['local'+'Storage'],i,k,a=[];if(L.getItem(P+'init')===null){for(i=0;i<L.length;i++){k=L.key(i);if(k.indexOf('tetris')===0)a.push(k);}a.forEach(function(k){L.setItem(P+k,L.getItem(k));});L.setItem(P+'init','1');}}catch(e){}})();
+try{var L=window['local'+'Storage'],M='tetrisBattleData';
+  var copy=function(){var a=[],i,k;for(i=0;i<L.length;i++){k=L.key(i);if(k.indexOf('tetris')===0&&k!==M)a.push(k);}if(L.getItem(M)!==null)L.setItem(P+M,L.getItem(M));a.forEach(function(k){try{L.setItem(P+k,L.getItem(k));}catch(e){}});};
+  if(L.getItem(P+'init')===null){if(L.getItem(P+M)===null)copy();L.setItem(P+'init','1');L.setItem(P+'top','1');}
+  else if(L.getItem(P+'top')===null){
+    /* 先に新しい版を試し、そのあと前のトップページで進めていた人には、どちらを使うか選んでもらう */
+    var o=null,n=null;try{o=JSON.parse(L.getItem(M));n=JSON.parse(L.getItem(P+M));}catch(e){}
+    var st=function(d){return Math.floor(Number(d.maxUnlockedStageIdx))||0;},os=o?st(o):0,ns=n?st(n):0;
+    if(!o||!n||!(os>ns||(os===ns&&os>0&&String(o.savedAt)>String(n.savedAt))))L.setItem(P+'top','1');
+    else window.addEventListener('load',function(){setTimeout(function(){
+      var info=function(d){var s=st(d),c=0;(d.CHARACTERS||[]).forEach(function(x){c=Math.max(c,Number(x&&x.level)||0);});return 'ステージ '+(Math.min(4,Math.floor(s/10))+1)+'-'+(s>=50?10:s%10+1)+'　最高Lv.'+c+'　🪙'+(Math.floor(Number(d.coins))||0).toLocaleString();};
+      var w=document.createElement('div');w.id='savePick';w.style.cssText='position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.92);font-family:"Noto Sans JP",sans-serif;text-align:center;color:#fff';
+      w.innerHTML='<div style="width:min(340px,90vw)"><b style="font-size:21px;color:#fde047">どちらの続きで遊ぶ？</b><p style="margin:8px 0 14px;font-size:13px;line-height:1.6;color:#e2e8f0">セーブが2つ見つかりました。<br>選ばなかったほうも消えません。</p><button class="b42-go" data-o="1" style="flex-direction:column;width:100%"><b>前のトップページの続き</b><small style="display:block;margin-top:3px"></small></button><button class="b42-go" data-o="" style="flex-direction:column;width:100%;margin-top:12px"><b>新しい版の続き</b><small style="display:block;margin-top:3px"></small></button></div>';
+      var b=w.querySelectorAll('button');b[0].querySelector('small').textContent=info(o);b[1].querySelector('small').textContent=info(n);
+      b[1].onclick=function(){try{L.setItem(P+'top','1');}catch(e){}w.remove();};
+      b[0].onclick=function(){if(b[0].disabled)return;b[0].disabled=true;var keep=L.getItem(P+M);try{saveReadOnly=true;L.removeItem(P+'tetrisBattleBackup');L.setItem(P+'keep',keep);copy();L.setItem(P+'top','1');location.reload();}catch(e){try{L.removeItem(P+'keep');L.setItem(P+M,keep);}catch(x){}saveReadOnly=false;w.remove();alert('保存容量が足りず、切り替えできませんでした。新しい版の続きで始めます。');}};
+      document.body.appendChild(w);},300);});
+  }}catch(e){}})();
+</script>
+<style>html.v44-load body>*{pointer-events:none!important}html.v44-load body::after{content:"読み込み中…";position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#050816;color:#e2e8f0;font:900 20px "Noto Sans JP",sans-serif}</style>
+<script>/* 遅い回線では、ページの途中でタイマーが動くと保存が始まらないことがある。全部読み終わるまで待たせる */
+(function(){if(document.readyState!=='loading')return;var S=window.setTimeout,C=window.clearTimeout,q=[],h=document.documentElement;h.classList.add('v44-load');
+var key=function(e){e.preventDefault();e.stopImmediatePropagation();};window.addEventListener('keydown',key,true);
+window.setTimeout=function(f,ms){var a=[].slice.call(arguments,2),x={f:f,ms:ms,a:a,id:0};q.push(x);return x.n=-q.length;};
+window.clearTimeout=function(i){if(i<0){var x=q[-i-1];if(x){x.f=null;C.call(window,x.id);}}else C.call(window,i);};
+document.addEventListener('DOMContentLoaded',function(){window.setTimeout=S;q.forEach(function(x){if(x.f)x.id=S.apply(window,[x.f,x.ms].concat(x.a));});S.call(window,function(){window.removeEventListener('keydown',key,true);h.classList.remove('v44-load');},0);});})();
 </script>
 <script>
 
@@ -919,7 +943,7 @@ function createSaveSnapshot(){
   return data;
 }
 function saveData(){
-  if(isDeletingLocalSave||saveReadOnly)return;
+  if(isDeletingLocalSave||saveReadOnly||!window.__loaded)return;
   syncRankProgressRewards();if(adminInfiniteMoney)coins=adminCoinAmount;
   const serialized=JSON.stringify(createSaveSnapshot()),now=Date.now();
   try{
@@ -1550,7 +1574,7 @@ const STARTER_CHARACTER_MIGRATION = CHARACTERS.filter(c => c.id === 'c_scout' ||
 // 以前はここで即時実行していたため、profileTitles等の追加変数がTDZになり、再読み込み後に保護モードへ入っていた。
 // 後続スクリプトの保存フックがそろってから読み込む（setTimeoutだと先に走り、保存が止まることがある）
 document.addEventListener('DOMContentLoaded',function(){
-  loadData();applyTouchDefault();
+  window.__loaded=true;loadData();applyTouchDefault();
   // 旧セーブデータにも今回追加した低レアキャラクターを自動追加する
   STARTER_CHARACTER_MIGRATION.forEach(template => { if (!CHARACTERS.some(c => c.id === template.id)) CHARACTERS.push({...template, radar:[...template.radar]}); });
   maxRenRecord=Math.max(missionProgress.maxRen||0,...battleHistory.map(x=>x.maxRen||0));perfectClears=Math.max(perfectClears,missionProgress.perfects||0);highestPlayerLevel=Math.max(highestPlayerLevel,playerLevel);
@@ -3411,7 +3435,7 @@ body.ud-mode .menu-btn,body.ud-mode .btn{border-width:2px}
 (function(){
   var home=document.getElementById('startOverlay');if(!home)return;
   /* ヘッダーにバージョン表示 */
-  var hs=home.querySelector('.home-brand-head small');if(hs)hs.textContent='テトリス～時空の支配者～　v4.4.0';
+  var hs=home.querySelector('.home-brand-head small');if(hs)hs.textContent='テトリス～時空の支配者～　v4.4.1';
 
   /* セクションの見出しを「やること」中心の言葉に */
   var info=[
@@ -4348,7 +4372,7 @@ body.home-new #startOverlay .home-content-shell,body.home-new #homeSettingsBtn{d
 
   /* ============ 新ホーム(Nova) ============ */
   var home=document.getElementById('startOverlay'),N=document.createElement('div');N.id='homeNova';
-  N.innerHTML='<div class="nv-top"><div class="nv-title">TETRIS<small>時空の支配者 ・ v4.4.0</small></div><div style="display:flex;gap:8px"><div class="nv-chip nv-admin" data-fn="openAdminConsole" style="display:none;border-color:#f0abfc;color:#f0abfc">🛠 管理者</div><div class="nv-chip" data-fn="openSettings">⚙ 設定</div></div></div>'
+  N.innerHTML='<div class="nv-top"><div class="nv-title">TETRIS<small>時空の支配者 ・ v4.4.1</small></div><div style="display:flex;gap:8px"><div class="nv-chip nv-admin" data-fn="openAdminConsole" style="display:none;border-color:#f0abfc;color:#f0abfc">🛠 管理者</div><div class="nv-chip" data-fn="openSettings">⚙ 設定</div></div></div>'
    +'<div class="nv-rank" data-fn="openStatusProfile"><div class="nv-ring"><div class="nv-badge">E−</div></div><div class="nv-rinfo"><div class="nv-rt">CURRENT RANK</div><div class="nv-pw"></div><div class="nv-nx"></div><div class="nv-bar"><i></i></div><div class="nv-meta"></div></div><div class="nv-go">STELRANK を開く ›</div></div>'
    +'<div class="nv-hero" data-fn="openWorldSelect"><span class="hi">⚔</span>出撃<small></small></div>'
    +'<div class="nv-sec">PREPARE ／ 準備</div><div class="nv-grid nv-g4" id="nvPrep"></div>'
@@ -4489,9 +4513,9 @@ body.home-new #startOverlay .home-content-shell,body.home-new #homeSettingsBtn{d
     cards.forEach(function(c){if(!c.parentNode)so.insertBefore(c,so.querySelector('.danger-zone')||so.lastElementChild);});
     var dz=so.querySelector('.danger-zone');if(dz){var safe=cards[3];safe.appendChild(dz);}
   }
-  var notices=[['👾 v4.4.0 敵の個性と成長','盾・群れ・まぼろしなど、敵ごとに倒し方が変わりました。まとめて消すと敵がのけぞります。初クリアで一気にレベルが上がり、無料10連ガチャも引けます。'],['🤖 v4.3.0 CPU対戦と新しいホーム','オンライン対戦と同じルールで、6人のCPUと戦えます。ホームは4つのタブになり、ステージは地図から選べます。'],['⚔ v4.2.0 戦闘画面を一新','敵とHPを大きく表示し、消したラインが敵に飛んで当たるようになりました。回復は「次に消した列だけ」に変わり、自動で攻撃に戻ります。勝ったら次の敵へ直行、負けても報酬がもらえます。'],['🌐 v4.1.0 オンライン対戦','番号を伝えるだけで、離れた友だちと1対1で戦えます。キャラの強さは関係ありません。日替わり報酬（実績の画面）と、長く遊ぶ人向けの実績7個も追加しました。'],['⚡ v3.6.0','敵の大技をラインを消して止める「ブレイク」、数戦ごとに3枚から選ぶ「時の加護」、章ボス5体の「第二形態」を追加しました。くわしくは辞典をどうぞ。'],['⚔ v3.4.0','敵50体に絵・セリフ・特殊攻撃を追加。攻撃直前のライン消しでガード、Tスピンで反撃できます。回復量2倍、攻撃と回復の切り替えボーナス、層や敵の残りHPで変わる落下速度、ステージごとの★評価、難易度ごとの報酬と限定キャラを追加。'],['🛡 v3.4.1','第2層からの敵を強化。推奨レベルならすぐに終わらず、特殊攻撃への対処が必要な戦いになります。推奨レベルを超えると、これまでどおり速く倒せます。'],['🌟 v3.3.0','時空戦士50人を、名前・絵・個性・固有技を持つ18人に一新（持っていた人は自動で引き継ぎ）。遺物5種・ミラーウォール・フォーチュンラインの効果を実装。創造合成は失敗するほど成功率UP。無限系3モードを「時空の塔」に統合し、日替わりミッションと週替わりボスを追加。はじめての人は、進むごとに機能が解放されます。'],['🎨 v3.2.8','全画面の文字の大きさ・配置・はみ出し、戦闘画面とバトル開始演出を見やすくしました。敵を遅らせる技・道具が逆に攻撃を早めていた不具合も直しました。'],['🧪 v3.2.7','進行が保存されないことがある不具合、スマホ操作、HOLDとブロック固定の不具合などを修正しました。'],['🧪 v3.2.5','設定画面の表示とホーム画面の入場演出を改善しました。'],['💾 セーブ引き継ぎ','レベル、操作設定、ホームデザインなどをバックアップから引き継げます。'],['📢 お知らせ','今後も遊びやすさ、演出、保存機能を中心に改善していきます。']];
+  var notices=[['🏠 v4.4.1 トップページが新しくなりました','前のトップページ（v4.0.0）のセーブは自動で引き継がれます。前のデータも消えずに残っています。'],['👾 v4.4.0 敵の個性と成長','盾・群れ・まぼろしなど、敵ごとに倒し方が変わりました。まとめて消すと敵がのけぞります。初クリアで一気にレベルが上がり、無料10連ガチャも引けます。'],['🤖 v4.3.0 CPU対戦と新しいホーム','オンライン対戦と同じルールで、6人のCPUと戦えます。ホームは4つのタブになり、ステージは地図から選べます。'],['⚔ v4.2.0 戦闘画面を一新','敵とHPを大きく表示し、消したラインが敵に飛んで当たるようになりました。回復は「次に消した列だけ」に変わり、自動で攻撃に戻ります。勝ったら次の敵へ直行、負けても報酬がもらえます。'],['🌐 v4.1.0 オンライン対戦','番号を伝えるだけで、離れた友だちと1対1で戦えます。キャラの強さは関係ありません。日替わり報酬（実績の画面）と、長く遊ぶ人向けの実績7個も追加しました。'],['⚡ v3.6.0','敵の大技をラインを消して止める「ブレイク」、数戦ごとに3枚から選ぶ「時の加護」、章ボス5体の「第二形態」を追加しました。くわしくは辞典をどうぞ。'],['⚔ v3.4.0','敵50体に絵・セリフ・特殊攻撃を追加。攻撃直前のライン消しでガード、Tスピンで反撃できます。回復量2倍、攻撃と回復の切り替えボーナス、層や敵の残りHPで変わる落下速度、ステージごとの★評価、難易度ごとの報酬と限定キャラを追加。'],['🛡 v3.4.1','第2層からの敵を強化。推奨レベルならすぐに終わらず、特殊攻撃への対処が必要な戦いになります。推奨レベルを超えると、これまでどおり速く倒せます。'],['🌟 v3.3.0','時空戦士50人を、名前・絵・個性・固有技を持つ18人に一新（持っていた人は自動で引き継ぎ）。遺物5種・ミラーウォール・フォーチュンラインの効果を実装。創造合成は失敗するほど成功率UP。無限系3モードを「時空の塔」に統合し、日替わりミッションと週替わりボスを追加。はじめての人は、進むごとに機能が解放されます。'],['🎨 v3.2.8','全画面の文字の大きさ・配置・はみ出し、戦闘画面とバトル開始演出を見やすくしました。敵を遅らせる技・道具が逆に攻撃を早めていた不具合も直しました。'],['🧪 v3.2.7','進行が保存されないことがある不具合、スマホ操作、HOLDとブロック固定の不具合などを修正しました。'],['🧪 v3.2.5','設定画面の表示とホーム画面の入場演出を改善しました。'],['💾 セーブ引き継ぎ','レベル、操作設定、ホームデザインなどをバックアップから引き継げます。'],['📢 お知らせ','今後も遊びやすさ、演出、保存機能を中心に改善していきます。']];
   window.openNotices=function(){var o=document.getElementById('noticeOverlay');if(!o){o=document.createElement('div');o.id='noticeOverlay';o.className='overlay';o.style.zIndex=65;document.getElementById('gameContainer').appendChild(o);}o.innerHTML='<div style="width:min(500px,92vw);padding:18px 14px"><div class="title-text" style="font-size:22px;color:#fde68a">📢 お知らせ</div>'+notices.map(function(n){return '<div class="v306-settings-card"><b style="color:#fde68a">'+n[0]+'</b><p class="v306-settings-desc" style="font-size:11px;color:#e2e8f0">'+n[1]+'</p></div>';}).join('')+'<button class="menu-btn" style="width:190px;margin:10px auto;display:block" onclick="openHome()">ホームへ戻る</button></div>';document.querySelectorAll('.overlay').forEach(function(x){x.classList.add('hidden');});o.classList.remove('hidden');};
-  var home=document.getElementById('startOverlay');if(home&&!document.getElementById('homeNotice')){var n=document.createElement('div');n.id='homeNotice';n.innerHTML='<b>📢 お知らせ　v4.4.0</b><small>敵ごとに解き方が変わる！ 成長も見直し</small>';n.onclick=openNotices;var anchor=home.querySelector('.home-brand-head')||home.firstElementChild;if(anchor)anchor.insertAdjacentElement('afterend',n);}
+  var home=document.getElementById('startOverlay');if(home&&!document.getElementById('homeNotice')){var n=document.createElement('div');n.id='homeNotice';n.innerHTML='<b>📢 お知らせ　v4.4.1</b><small>敵ごとに解き方が変わる！ 成長も見直し</small>';n.onclick=openNotices;var anchor=home.querySelector('.home-brand-head')||home.firstElementChild;if(anchor)anchor.insertAdjacentElement('afterend',n);}
 })();
 </script>
 <script>
@@ -7786,7 +7810,7 @@ body.b42 #victoryRewards{flex-flow:row wrap!important;justify-content:center;gap
 (function(){
   'use strict';
   var root=document.getElementById('startOverlay'),H=document.createElement('div'),tab='go',sel=0,wv=0,CT=['#22d3ee','#a78bfa','#f472b6','#fb7185','#fbbf24'];
-  H.id='home43';H.innerHTML='<header><b>テトリス<small>時空の支配者 v4.4.0</small></b><span class="h-c"></span><button data-f="openSettings" aria-label="設定">⚙</button></header><main></main><nav>'+[['go','⚔','冒険'],['vs','🆚','対戦'],['up','💪','強化'],['etc','☰','その他']].map(function(t){return '<button data-t="'+t[0]+'"><i>'+t[1]+'</i>'+t[2]+'</button>';}).join('')+'</nav>';root.appendChild(H);
+  H.id='home43';H.innerHTML='<header><b>テトリス<small>時空の支配者 v4.4.1</small></b><span class="h-c"></span><button data-f="openSettings" aria-label="設定">⚙</button></header><main></main><nav>'+[['go','⚔','冒険'],['vs','🆚','対戦'],['up','💪','強化'],['etc','☰','その他']].map(function(t){return '<button data-t="'+t[0]+'"><i>'+t[1]+'</i>'+t[2]+'</button>';}).join('')+'</nav>';root.appendChild(H);
   var M=H.querySelector('main');
   function flat(){var a=[];WORLDS.forEach(function(w,i){w.stages.forEach(function(s,j){a.push([i,j,s]);});});return a;}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
