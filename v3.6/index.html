@@ -465,16 +465,16 @@
   
   <!-- タイトル画面 -->
   <div id="titleOverlay" class="overlay">
-    <div class="title-logo">TETRIS<br><span style="font-size: 24px;">OVERDRIVE</span></div>
-    <div style="font-size: 12px; color: #cbd5e1; margin-bottom: 40px; letter-spacing: 2px;">時空の支配者 - CRYSTAL EDITION</div>
+    <div class="title-logo">テトリス<br><span style="font-size: 24px;">時空の支配者</span></div>
+    <div style="font-size: 12px; color: #cbd5e1; margin-bottom: 40px; letter-spacing: 2px;">列を消して、敵を倒せ！</div>
     
-    <div class="menu-btn pulse-btn" style="width: 200px; font-size: 16px; margin-bottom: 15px; border-color: #60a5fa; color: #60a5fa; padding: 15px 0;" onclick="startGameFromTitle()">START GAME <span class="enter-hint">[Enter]</span></div>
-    <div style="font-size:11.5px;color:#94a3b8;margin-top:12px;letter-spacing:2px">CHRONO BATTLE SYSTEM</div>
+    <div class="menu-btn cta-main" style="width: 240px; font-size: 20px; margin-bottom: 15px; padding: 17px 0;" onclick="startGameFromTitle()">はじめる <span class="enter-hint">[Enter]</span></div>
+    <div style="font-size:11.5px;color:#94a3b8;margin-top:12px;letter-spacing:2px"></div>
   </div>
 
   <!-- ロード画面（タイトルからのみアクセス） -->
   <div id="loadDataOverlay" class="overlay hidden">
-    <div class="title-text" style="font-size: 22px;">DATA LOAD</div>
+    <div class="title-text" style="font-size: 22px;">データの読み込み</div>
     <div class="glass-card">
       <div style="font-size:12px; font-weight:700; color:#fde047;">▼ ロード (インポート)</div>
       <div style="font-size:11.5px; color:#aaa;">通常のプレイデータは自動保存されます。端末を移す場合だけバックアップを読み込んでください。</div>
@@ -493,7 +493,7 @@
 
   <!-- セーブ画面（ホーム画面からのみアクセス） -->
   <div id="saveDataOverlay" class="overlay hidden">
-    <div class="title-text" style="font-size: 22px;">DATA SAVE</div>
+    <div class="title-text" style="font-size: 22px;">データの保存</div>
     <div class="glass-card">
       <div style="font-size:12px; font-weight:700; color:#34d399;">▼ セーブ (エクスポート)</div>
       <div id="saveReadonlyNotice" style="display:none;font-size:11.5px;color:#fecaca;line-height:1.5;padding:7px;margin:5px 0;border:1px solid rgba(248,113,113,.45);border-radius:7px;background:rgba(127,29,29,.2)">⚠ セーブ保護中：既存データの上書きは停止しています。現在読み込めている内容のバックアップ作成は続行できます。バックアップ後、正常なデータを「復元」から読み込むと自動保存が復帰します。</div><div style="font-size:11.5px;color:#aebbd0;line-height:1.5">自動保存が基本です。手動バックアップは端末移行用で、文字列保存は推奨しません。暗号化には自分だけが分かるパスワードを使ってください。</div>
@@ -518,7 +518,7 @@
     <!-- プレイヤーステータス表示 -->
     <div class="home-stat-strip">
       <div class="home-money-block"><div class="home-info-label">所持ゴールド</div><div id="homeCoinDisplay" class="home-coin-big">💰 0 G</div><div id="homePlayerDisplay" class="home-player-small">PLAYER　Lv.1</div></div>
-      <div class="home-rank-inline"><div class="home-info-label">現在のランク</div><div id="homeRankBadge" class="home-rank-badge">E−</div><div id="homeRankPower" class="home-rank-power">STATUS POWER 0 pt</div><div id="homeRankNext" class="home-rank-next">次ランクまで —</div><div class="home-rank-progress"><i id="homeRankProgressBar" style="width:0%"></i></div><div id="homeRankDisplay" class="home-rank-hidden">RANK E−</div></div>
+      <div class="home-rank-inline"><div class="home-info-label">現在のランク</div><div id="homeRankBadge" class="home-rank-badge">E−</div><div id="homeRankPower" class="home-rank-power">戦力 0 pt</div><div id="homeRankNext" class="home-rank-next">次ランクまで —</div><div class="home-rank-progress"><i id="homeRankProgressBar" style="width:0%"></i></div><div id="homeRankDisplay" class="home-rank-hidden">RANK E−</div></div>
       <div class="home-character-block"><div class="home-info-label">出撃キャラクター</div><div id="homeCharDisplay">👤 -</div></div>
     </div>
     <div class="home-menu-grid">
@@ -598,7 +598,7 @@
     </div>
   </div>
   <div id="secretAdminOverlay" class="overlay hidden">
-    <div class="title-text" style="font-size:22px;color:#c4b5fd">ACCESS CONTROL</div>
+    <div class="title-text" style="font-size:22px;color:#c4b5fd">管理者の確認</div>
     <div class="glass-card" style="width:340px;text-align:center">
       <div style="font:900 10px Orbitron,sans-serif;color:#a5f3fc;letter-spacing:2px;margin-bottom:10px">AUTHORIZATION REQUIRED</div>
       <input id="secretAdminPassword" class="status-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" style="text-align:center;letter-spacing:8px;font-size:18px">
@@ -615,7 +615,7 @@
       <div style="width:390px;max-height:calc(100% - 118px);overflow-y:auto;padding:8px 10px;background:rgba(8,16,32,.84);border:1px solid rgba(196,181,253,.28);border-radius:14px">
         <div class="status-section-label">PLAYER CONTROL</div>
         <div class="admin-control-grid">
-          <label>PLAYER LEVEL<input id="adminPlayerLevelInput" type="number" min="1" max="99999"></label>
+          <label>主人公レベル<input id="adminPlayerLevelInput" type="number" min="1" max="99999"></label>
           <label>MAX HP　0＝通常<input id="adminHpCapInput" type="number" min="0" max="999999"></label>
           <label>MAX MP<input id="adminMpCapInput" type="number" min="1" max="999999"></label>
           <label>COIN VALUE<input id="adminCoinValueInput" type="number" min="0" max="999999999999"></label>
@@ -644,7 +644,7 @@
   <div id="rebirthOverlay" class="overlay hidden" style="justify-content:flex-start;padding-top:22px"><div class="title-text" style="font-size:22px;color:#c4b5fd">✦ 時空転生 / 英雄強化盤</div><div id="rebirthStatus" class="glass-card" style="width:390px;padding:12px;text-align:center"></div><div style="width:390px;margin:8px 0 5px;color:#67e8f9;font-size:11px;font-weight:900">◆ 英雄の強化盤 — ボスから得た時空石で恒久強化</div><div id="heroUpgradeGrid" class="box-container" style="width:390px;max-height:280px"></div><div style="display:flex;gap:8px;margin-top:10px"><button id="rebirthButton" class="menu-btn" style="width:210px;border-color:#c4b5fd;color:#e9d5ff" onclick="performRebirth()"></button><button class="menu-btn" style="width:140px" onclick="openHome()">ホームへ戻る</button></div></div>
   <!-- チュートリアル画面 -->
   <div id="tutorialOverlay" class="overlay hidden tutorial-screen">
-    <div class="tutorial-kicker">CHRONO BATTLE SYSTEM // BEGINNER TRAINING</div>
+    <div class="tutorial-kicker">まずはここから</div>
     <div class="title-text tutorial-main-title">📖 はじめての遊び方</div>
     <div class="tutorial-progress"><b id="tutorialStepCounter">1 / 8</b><div id="tutorialStepDots"></div></div>
     <div class="tutorial-card"><div id="tutorialStepIcon" class="tutorial-step-icon">🎯</div><h2 id="tutorialStepTitle"></h2><div id="tutorialStepContent"></div></div>
@@ -878,9 +878,9 @@
   </div>
   <!-- 勝利リザルト画面 -->
   <div id="victoryOverlay" class="overlay hidden" style="z-index: 40;">
-    <div class="result-title victory-text">VICTORY!</div>
+    <div class="result-title victory-text">勝利！</div>
     <div class="glass-card" style="width: 340px; text-align: center;">
-      <div style="font-size: 16px; color: #00ffaa; font-weight:900; margin-bottom: 10px;">STAGE CLEARED</div>
+      <div style="font-size: 16px; color: #00ffaa; font-weight:900; margin-bottom: 10px;">ステージクリア</div>
       <div id="victoryRewards" style="font-size: 13px; color: #fff; line-height: 1.8; display:flex; flex-direction:column; align-items:center; min-height:80px;">
         <!-- 報酬がここに表示される -->
       </div>
@@ -890,7 +890,7 @@
 
   <!-- 敗北リザルト画面 -->
   <div id="defeatOverlay" class="overlay hidden" style="z-index: 40;">
-    <div class="result-title defeat-text">DEFEAT...</div>
+    <div class="result-title defeat-text">敗北…</div>
     <div style="font-size: 14px; color: #aaa; margin-bottom: 25px; font-weight:900;">部隊は壊滅しました...</div>
     <div style="display:flex;gap:8px"><button class="menu-btn" style="width:145px;border-color:#ff0055;color:#ff0055" onclick="returnToHomeFromResult()">ホームへ</button><button class="menu-btn" style="width:135px" onclick="replayLastBattle()">もう一度</button></div>
   </div>
@@ -1163,7 +1163,7 @@ function openHome(showBootSplash=false) {
   
   // ホーム画面の上部ステータスを更新
   document.getElementById('homeCoinDisplay').textContent = `💰 ${coins} G`;
-  const mastery=getMasterySnapshot();document.getElementById('homePlayerDisplay').textContent=`${playerName}　Lv.${playerLevel}　EXP ${playerExp}/${playerNextExp}　HP ${playerHp}/${calcMaxHp}（ランク補正 +${Math.round((getRankHpMultiplier()-1)*100)}%）　MP ${mp}/${getAdminMpCap()}　✦転生 ${rebirthCount}${adminRankUnlocked?'　ZS＋':''}　｜ 🔥連勝 ${winStreak}　｜ 熟練度 ${mastery.current[1]} ${mastery.points}pt`;const homeStatus=getStatusSnapshot();document.getElementById('homeRankDisplay').textContent='RANK '+homeStatus.rank.label+'　／　POWER '+homeStatus.score+' pt';document.getElementById('homeRankDisplay').style.color=homeStatus.rank.color;const rankBadge=document.getElementById('homeRankBadge'),rankPower=document.getElementById('homeRankPower'),rankNext=document.getElementById('homeRankNext'),rankBar=document.getElementById('homeRankProgressBar');if(rankBadge){rankBadge.textContent=homeStatus.rank.label;rankBadge.style.color=homeStatus.rank.color;}if(rankPower)rankPower.textContent='STATUS POWER '+homeStatus.score+' pt';if(rankNext)rankNext.textContent=homeStatus.nextRank?'次ランク '+homeStatus.nextRank.label+' まで '+Math.max(0,homeStatus.nextRank.min-homeStatus.score)+' pt':'最高ランク到達';if(rankBar)rankBar.style.width=homeStatus.rankProgress+'%';refreshPlayerHpCap();updateMailboxHomeBadge();
+  const mastery=getMasterySnapshot();document.getElementById('homePlayerDisplay').textContent=`${playerName}　Lv.${playerLevel}　EXP ${playerExp}/${playerNextExp}　HP ${playerHp}/${calcMaxHp}（ランク補正 +${Math.round((getRankHpMultiplier()-1)*100)}%）　MP ${mp}/${getAdminMpCap()}　✦転生 ${rebirthCount}${adminRankUnlocked?'　ZS＋':''}　｜ 🔥連勝 ${winStreak}　｜ 熟練度 ${mastery.current[1]} ${mastery.points}pt`;const homeStatus=getStatusSnapshot();document.getElementById('homeRankDisplay').textContent='RANK '+homeStatus.rank.label+'　／　POWER '+homeStatus.score+' pt';document.getElementById('homeRankDisplay').style.color=homeStatus.rank.color;const rankBadge=document.getElementById('homeRankBadge'),rankPower=document.getElementById('homeRankPower'),rankNext=document.getElementById('homeRankNext'),rankBar=document.getElementById('homeRankProgressBar');if(rankBadge){rankBadge.textContent=homeStatus.rank.label;rankBadge.style.color=homeStatus.rank.color;}if(rankPower)rankPower.textContent='戦力 '+homeStatus.score+' pt';if(rankNext)rankNext.textContent=homeStatus.nextRank?'次ランク '+homeStatus.nextRank.label+' まで '+Math.max(0,homeStatus.nextRank.min-homeStatus.score)+' pt':'最高ランク到達';if(rankBar)rankBar.style.width=homeStatus.rankProgress+'%';refreshPlayerHpCap();updateMailboxHomeBadge();
   document.getElementById('adminHomeQuickButton').style.display=adminRankUnlocked?'block':'none';
   const savePill=document.querySelector('.home-live-pill');if(savePill){savePill.textContent=saveReadOnly?'⚠ セーブデータを保護中':'✦ 自動保存 ON（戦闘20秒／操作時）';savePill.style.borderColor=saveReadOnly?'rgba(248,113,113,.6)':'rgba(52,211,153,.4)';savePill.style.color=saveReadOnly?'#fecaca':'#a7f3d0';}
   const char = CHARACTERS[selectedCharIdx];
@@ -1738,7 +1738,7 @@ function openEncyclopedia() {
 }
 function mergeAchievementState(saved){return ACHIEVEMENTS.map(base=>{const a=saved.find(x=>x.id===base.id);return a?{...base,done:!!a.done,claimed:!!a.claimed}:base;});}
 function syncExtendedAchievements(){const checks={wins_25:(missionProgress.wins||0)>=25,lines_500:(missionProgress.lines||0)>=500,level_25:playerLevel>=25,stones_10:timeStones>=10,coins_5000:coins>=5000,characters_10:CHARACTERS.length>=10,weapons_10:WEAPONS.length>=10,login_7:loginStreak>=7,shop_1:shopPurchaseCount>=1,survival_5:survivalBest>=5,wins_100:(missionProgress.wins||0)>=100,lines_2000:(missionProgress.lines||0)>=2000,survival_15:(survivalBest||0)>=15,boss_layers:bossKilledLayers.filter(Boolean).length>=4,title_tspin:(missionProgress.tSpins||0)>=10,title_no_miss:(missionProgress.perfects||0)>=5,title_stone:(timeStones||0)>=30,title_boss:(missionProgress.bosses||0)>=10,title_gacha:(missionProgress.gacha||0)>=30,title_forge:(missionProgress.creations||0)>=3};let changed=false;ACHIEVEMENTS.forEach(function(a){if(checks[a.id]&&!a.done){a.done=true;changed=true;}});return changed;}
-function addPlayerExp(amount){playerExp+=amount;let n=0;while(playerExp>=playerNextExp){playerExp-=playerNextExp;playerLevel++;highestPlayerLevel=Math.max(highestPlayerLevel,playerLevel);n++;playerNextExp=Math.floor(playerNextExp*1.28+25);}if(n){playSound('levelUp');showPopup('✦ PLAYER LEVEL UP! Lv.'+playerLevel+' / 英雄盤の成長','#c4b5fd',2.1);if(playerLevel>=10){const a=ACHIEVEMENTS.find(x=>x.id==='level_10');if(a)a.done=true;}}saveData();}
+function addPlayerExp(amount){playerExp+=amount;let n=0;while(playerExp>=playerNextExp){playerExp-=playerNextExp;playerLevel++;highestPlayerLevel=Math.max(highestPlayerLevel,playerLevel);n++;playerNextExp=Math.floor(playerNextExp*1.28+25);}if(n){playSound('levelUp');showPopup('✦ 主人公レベル UP! Lv.'+playerLevel+' / 英雄盤の成長','#c4b5fd',2.1);if(playerLevel>=10){const a=ACHIEVEMENTS.find(x=>x.id==='level_10');if(a)a.done=true;}}saveData();}
 const HERO_NODES=[
   {id:'force',name:'星砕きの腕',icon:'⚔️',branch:'攻撃の枝・基点',desc:'攻撃力 +8% /段階'},
   {id:'fortune',name:'星霜の祝福',icon:'☄️',branch:'攻撃の枝・派生',desc:'獲得コイン +10% /段階',requires:'force'},
@@ -2460,7 +2460,7 @@ let titleUnlocked={chrono_pioneer:true};
 function getAvailableProfileTitles(){return PROFILE_TITLES.filter(function(t){return t.achievement?titleUnlocked[t.id]===true:(!t.check||t.check());});}
 function getProfileTitleName(id){const t=PROFILE_TITLES.find(function(x){return x.id===id;});return t?t.name:'称号なし';}
 function setProfileTitle(slot,id){if(slot<0||slot>2)return;const ok=getAvailableProfileTitles().some(function(t){return t.id===id;});if(id&&!ok){showPopup('その称号はまだ解放されていません','#fbbf24');return;}profileTitles[slot]=id;saveData();renderStatusProfile();playSound('btnPress');}
-function renderProfileTitles(){const available=getAvailableProfileTitles(),el=document.getElementById('profileTitlePanel');if(!el)return;const options='<option value="">称号なし</option>'+available.map(function(t){return '<option value="'+t.id+'">'+t.name+'</option>';}).join('');el.innerHTML='<div class="profile-title-heading">✦ PROFILE TITLES　<span>最大3つ</span></div><div class="profile-title-slots">'+[0,1,2].map(function(i){return '<label>称号 '+(i+1)+'<select onchange="setProfileTitle('+i+',this.value)">'+options.replace('value="'+profileTitles[i]+'"','value="'+profileTitles[i]+'" selected')+'</select></label>';}).join('')+'</div><div class="profile-title-equipped">装備中：'+profileTitles.filter(Boolean).map(getProfileTitleName).join('　／　')+' </div>';}
+function renderProfileTitles(){const available=getAvailableProfileTitles(),el=document.getElementById('profileTitlePanel');if(!el)return;const options='<option value="">称号なし</option>'+available.map(function(t){return '<option value="'+t.id+'">'+t.name+'</option>';}).join('');el.innerHTML='<div class="profile-title-heading">✦ 称号　<span>最大3つ</span></div><div class="profile-title-slots">'+[0,1,2].map(function(i){return '<label>称号 '+(i+1)+'<select onchange="setProfileTitle('+i+',this.value)">'+options.replace('value="'+profileTitles[i]+'"','value="'+profileTitles[i]+'" selected')+'</select></label>';}).join('')+'</div><div class="profile-title-equipped">装備中：'+profileTitles.filter(Boolean).map(getProfileTitleName).join('　／　')+' </div>';}
 
 function getStatusRankIndex(){const s=getStatusSnapshot();return adminRankUnlocked?PLAYER_STATUS_RANKS.length-1:PLAYER_STATUS_RANKS.findIndex(function(r){return r.label===s.rank.label;});}
 function hasStatusPrivilege(rank){return adminRankUnlocked||highestStatusRankIndex>=(STATUS_PRIVILEGE_RANKS[rank]??99);}
@@ -2536,12 +2536,12 @@ function renderStatusProfile(){
   const storyLabel=s.cleared>=s.stages?'全'+s.stages+'ステージ制覇':('制覇 '+s.cleared+' / '+s.stages+'　｜　次: '+(s.nextStage?s.nextStage.title:'—'));
    const combat=s.stats?'HP '+Math.floor(playerHp)+' / '+Math.floor(s.stats.maxHp)+'（ランク補正 +'+Math.round((getRankHpMultiplier()-1)*100)+'%）　MP '+Math.floor(mp)+' / '+getAdminMpCap()+'　攻撃 '+Math.floor(s.stats.atk)+'　回復 '+Math.floor(s.stats.heal):'—';
   let html='';
-  html+='<div class="status-avatar-wrap">'+(profileAvatarData?'<img class="status-avatar" alt="プロフィールアイコン" src="'+profileAvatarData+'">':'<div class="status-avatar" style="display:grid;place-items:center;font-size:23px;color:#a5f3fc">✦</div>')+'<div style="min-width:0"><div class="status-section-label" style="margin-bottom:3px">PLAYER PROFILE</div><b style="display:block;color:#fff;font-size:12px;overflow-wrap:anywhere">'+escapeStatusText(playerName)+'</b><small style="color:#9fb0ca;font-size:10.5px">'+getProfileSkinName(profileSkin)+'　／　編成 '+charName+'　／　'+weaponName+'</small></div></div>';
+  html+='<div class="status-avatar-wrap">'+(profileAvatarData?'<img class="status-avatar" alt="プロフィールアイコン" src="'+profileAvatarData+'">':'<div class="status-avatar" style="display:grid;place-items:center;font-size:23px;color:#a5f3fc">✦</div>')+'<div style="min-width:0"><div class="status-section-label" style="margin-bottom:3px">プロフィール</div><b style="display:block;color:#fff;font-size:12px;overflow-wrap:anywhere">'+escapeStatusText(playerName)+'</b><small style="color:#9fb0ca;font-size:10.5px">'+getProfileSkinName(profileSkin)+'　／　編成 '+charName+'　／　'+weaponName+'</small></div></div>';
   html+='<div id="profileTitlePanel" class="profile-title-panel"></div>';renderProfileTitles();
-  html+='<div class="status-card status-rank-card"><div class="status-rank-badge" style="color:'+s.rank.color+'">'+s.rank.label+'</div><div style="min-width:0;flex:1"><div class="status-section-label" style="margin-bottom:3px">STATUS RANK</div><div style="font-size:11px;color:#dbeafe">STATUS POWER <b style="color:#fff;font:900 13px Orbitron,sans-serif">'+s.score+'</b> pt</div><div class="status-progress"><i style="width:'+s.rankProgress+'%;background:linear-gradient(90deg,'+s.rank.color+',#f0abfc)"></i></div><small style="color:#aebbd0;font-size:10.5px">'+nextLabel+'</small></div></div>';
-  html+='<div class="status-card"><div class="status-section-label">STORY PROGRESS</div><b style="font-size:11px;color:#f8fafc">'+escapeStatusText(storyLabel)+'</b><div class="status-progress"><i style="width:'+storyPct+'%"></i></div><small style="font-size:10.5px;color:#9fb0ca">解放済み '+Math.min(s.stages,s.cleared+1)+' / '+s.stages+'　｜　クリア '+s.cleared+' / '+s.stages+'</small></div>';
+  html+='<div class="status-card status-rank-card"><div class="status-rank-badge" style="color:'+s.rank.color+'">'+s.rank.label+'</div><div style="min-width:0;flex:1"><div class="status-section-label" style="margin-bottom:3px">ランク</div><div style="font-size:11px;color:#dbeafe">戦力 <b style="color:#fff;font:900 13px Orbitron,sans-serif">'+s.score+'</b> pt</div><div class="status-progress"><i style="width:'+s.rankProgress+'%;background:linear-gradient(90deg,'+s.rank.color+',#f0abfc)"></i></div><small style="color:#aebbd0;font-size:10.5px">'+nextLabel+'</small></div></div>';
+  html+='<div class="status-card"><div class="status-section-label">冒険の進み具合</div><b style="font-size:11px;color:#f8fafc">'+escapeStatusText(storyLabel)+'</b><div class="status-progress"><i style="width:'+storyPct+'%"></i></div><small style="font-size:10.5px;color:#9fb0ca">解放済み '+Math.min(s.stages,s.cleared+1)+' / '+s.stages+'　｜　クリア '+s.cleared+' / '+s.stages+'</small></div>';
   html+='<div class="status-grid">';
-  html+='<div class="status-chip"><span>PLAYER LEVEL</span><b>Lv.'+playerLevel+'</b><small>EXP '+xp+' / '+nextXp+'　転生 '+rebirthCount+'回</small></div>';
+  html+='<div class="status-chip"><span>主人公レベル</span><b>Lv.'+playerLevel+'</b><small>EXP '+xp+' / '+nextXp+'　転生 '+rebirthCount+'回</small></div>';
   html+='<div class="status-chip"><span>CHARACTERS</span><b>'+CHARACTERS.length+' 人 <small style="display:inline">/ '+(7+GACHA_CHARACTERS_POOL.length)+'</small></b><small>選択中 '+charName+'　'+charLv+'</small></div>';
   html+='<div class="status-chip"><span>EQUIPPED WEAPON</span><b>'+weaponName+'</b><small>所有武器 '+WEAPONS.length+' 個</small></div>';
   html+='<div class="status-chip"><span>ACTIVE POWER</span><b>'+combat+'</b><small>現在の編成キャラの能力</small></div>';
@@ -2697,7 +2697,7 @@ function showBranchChoice(){branchPending=true;const el=document.getElementById(
 function chooseBranch(choice){if(!branchPending)return;branchPending=false;if(choice==='investigate'){timeStones+=3;showPopup('調査報酬：時空石 +3','#67e8f9',1.8);}else if(choice==='absorb'){if(Math.random()<.35){const w={id:'branch_'+Date.now(),name:'裂け目の残響',star:4,atkBonus:88,level:1,maxLvCap:50,perk:'時空',element:'時空',weaponType:'魔法の杖',creationWeapon:true};WEAPONS.push(w);showPopup('特殊武器「裂け目の残響」獲得！','#f472b6',2);}else showPopup('吸収失敗…次の機会へ','#fb7185',1.5);}saveData();document.getElementById('branchChoiceOverlay').classList.add('hidden');document.getElementById('victoryOverlay').classList.remove('hidden');}
 function triggerVictory() {
   if(gameState!=='PLAYING')return;
-  gameState='VICTORY';playSound('levelUp');document.querySelector('#victoryOverlay .result-title').textContent='VICTORY!';
+  gameState='VICTORY';playSound('levelUp');document.querySelector('#victoryOverlay .result-title').textContent='勝利！';
   const training=gameMode==='practice';
   let streakBonus=0;if(!training){winStreak++;bestWinStreak=Math.max(bestWinStreak,winStreak);streakBonus=Math.min(100,winStreak*20);coins+=streakBonus;}
   const rewardCoins=training?0:Math.floor((enemyMonster.reward||0)*(1+(heroUpgrades.fortune||0)*.1)*(enemyMonster.isBoss&&equippedRelicId==='kingRing'?1.15:1)*__trait.gold());coins+=rewardCoins;
@@ -2729,7 +2729,7 @@ function triggerVictory() {
 
 function triggerDefeat() {
   if(gameState!=='PLAYING')return;
-  gameOver=true;gameState='GAMEOVER';winStreak=0;playSound('gameover');document.querySelector('#defeatOverlay .defeat-text').textContent='DEFEAT...';recordBattle(false);
+  gameOver=true;gameState='GAMEOVER';winStreak=0;playSound('gameover');document.querySelector('#defeatOverlay .defeat-text').textContent='敗北…';recordBattle(false);
   if(gameMode==='survival'){survivalBest=Math.max(survivalBest,survivalWave);if(survivalWave>1){const prize=survivalWave*50;coins+=prize;forgeMaterials+=Math.floor(survivalWave/3);document.querySelector('#defeatOverlay .defeat-text').textContent='SURVIVED '+survivalWave+' WAVES';document.querySelector('#defeatOverlay div[style*="壊滅"]')?.replaceChildren(document.createTextNode('ウェーブ報酬：'+prize+' G / 鍛造材を獲得'));}saveData();}
   if(gameMode==='timeAttack'){timeAttackBest=Math.max(timeAttackBest,survivalWave);saveData();}
   document.getElementById('defeatOverlay').classList.remove('hidden');
@@ -3228,7 +3228,7 @@ body.ud-mode .menu-btn,body.ud-mode .btn{border-width:2px}
   /* バトル開始のワイプ演出 */
   function wipe(text){if(noFx())return;var w=document.createElement('div');w.className='fx-wipe';w.innerHTML='<span>'+text+'</span>';c.appendChild(w);setTimeout(function(){w.remove();},950);}
   var _sbe=setBattleEnvironment;
-  setBattleEnvironment=function(){var r=_sbe.apply(this,arguments);wipe('BATTLE START');return r;};
+  setBattleEnvironment=function(){var r=_sbe.apply(this,arguments);wipe('戦闘開始');return r;};
 
   /* ===== バトルメニュー(右上のボタン / Escキー) ===== */
   var _openHome=openHome,_openSettings=openSettings,inBattle=function(){return gameState==='PLAYING'&&!gameOver;};
@@ -3411,7 +3411,7 @@ body.ud-mode .menu-btn,body.ud-mode .btn{border-width:2px}
 (function(){
   var home=document.getElementById('startOverlay');if(!home)return;
   /* ヘッダーにバージョン表示 */
-  var hs=home.querySelector('.home-brand-head small');if(hs)hs.textContent='テトリス～時空の支配者～　v4.2.0';
+  var hs=home.querySelector('.home-brand-head small');if(hs)hs.textContent='テトリス～時空の支配者～　v4.3.0';
 
   /* セクションの見出しを「やること」中心の言葉に */
   var info=[
@@ -3938,7 +3938,7 @@ body.home-simple #startOverlay .home-menu-grid,body.home-simple #startOverlay .h
   /* ライン消去: 消した数に応じた閃光。4ライン(テトリス)は特別演出 */
   function fullRows(){var n=0;for(var r=0;r<board.length;r++){if(board[r].every(function(x){return x!==0;}))n++;}return n;}
   var _cl=clearLines;clearLines=function(){var n=0;try{n=fullRows();}catch(e){}var r=_cl.apply(this,arguments);
-    try{if(n>=4){flash('rgba(253,224,71,.85)');banner('TETRIS!','4ライン消し','#fde047');shake();}
+    try{if(n>=4){flash('rgba(253,224,71,.85)');if(!window.__net)banner('4列消し！','','#fde047');shake();}
       else if(n===3){flash('rgba(244,114,182,.65)');}else if(n===2){flash('rgba(103,232,249,.55)');}else if(n===1){flash('rgba(255,255,255,.28)');}}catch(e){}
     return r;};
 
@@ -3959,7 +3959,7 @@ body.home-simple #startOverlay .home-menu-grid,body.home-simple #startOverlay .h
   /* 中ボス・層ボスの登場演出 */
   var _sbe=setBattleEnvironment;setBattleEnvironment=function(){var r=_sbe.apply(this,arguments);
     try{if(enemyMonster&&enemyMonster.isBoss)setTimeout(function(){banner('BOSS BATTLE','層ボス　'+enemyMonster.name,'#ff3366');flash('rgba(255,51,102,.5)');shake();},900);
-      else if(enemyMonster&&enemyMonster.isMidBoss)setTimeout(function(){banner('MID BOSS','中ボス　'+enemyMonster.name,'#ffe600');flash('rgba(255,230,0,.4)');},900);}catch(e){}
+      else if(enemyMonster&&enemyMonster.isMidBoss)setTimeout(function(){banner('中ボス',''+enemyMonster.name,'#ffe600');flash('rgba(255,230,0,.4)');},900);}catch(e){}
     return r;};
 })();
 </script>
@@ -4348,7 +4348,7 @@ body.home-new #startOverlay .home-content-shell,body.home-new #homeSettingsBtn{d
 
   /* ============ 新ホーム(Nova) ============ */
   var home=document.getElementById('startOverlay'),N=document.createElement('div');N.id='homeNova';
-  N.innerHTML='<div class="nv-top"><div class="nv-title">TETRIS<small>時空の支配者 ・ v4.2.0</small></div><div style="display:flex;gap:8px"><div class="nv-chip nv-admin" data-fn="openAdminConsole" style="display:none;border-color:#f0abfc;color:#f0abfc">🛠 管理者</div><div class="nv-chip" data-fn="openSettings">⚙ 設定</div></div></div>'
+  N.innerHTML='<div class="nv-top"><div class="nv-title">TETRIS<small>時空の支配者 ・ v4.3.0</small></div><div style="display:flex;gap:8px"><div class="nv-chip nv-admin" data-fn="openAdminConsole" style="display:none;border-color:#f0abfc;color:#f0abfc">🛠 管理者</div><div class="nv-chip" data-fn="openSettings">⚙ 設定</div></div></div>'
    +'<div class="nv-rank" data-fn="openStatusProfile"><div class="nv-ring"><div class="nv-badge">E−</div></div><div class="nv-rinfo"><div class="nv-rt">CURRENT RANK</div><div class="nv-pw"></div><div class="nv-nx"></div><div class="nv-bar"><i></i></div><div class="nv-meta"></div></div><div class="nv-go">STELRANK を開く ›</div></div>'
    +'<div class="nv-hero" data-fn="openWorldSelect"><span class="hi">⚔</span>出撃<small></small></div>'
    +'<div class="nv-sec">PREPARE ／ 準備</div><div class="nv-grid nv-g4" id="nvPrep"></div>'
@@ -4465,7 +4465,7 @@ body.home-new #startOverlay .home-content-shell,body.home-new #homeSettingsBtn{d
   function hideAll(){document.querySelectorAll('.overlay').forEach(function(x){x.classList.add('hidden');});}
   function back(){playSound('btnPress');openHome();}
   window.openUpgradeCenter=function(){initAudio();playSound('btnPress');var body='<div class="enh-grid"><div class="enh-card" style="--ec:#a78bfa" id="enhCharCard"><span class="enh-card-icon">👤</span><b>キャラクター育成</b><small>キャラLv、限界突破、星5超必殺技の解放。誰を育てるかを選んで強化します。</small></div><div class="enh-card" style="--ec:#34d399" id="enhWeaponCard"><span class="enh-card-icon">⚔️</span><b>武器工房</b><small>装備・武器Lv・シリーズ適性を確認。武器だけを集中して強化します。</small></div></div><div class="enh-section"><h3>強化の順番</h3><p>① キャラクター育成で主力を選ぶ　→　② 武器工房で装備を強化　→　③ ボス突破で上限を解放</p></div><button class="enh-action" id="enhBack">ホームへ戻る</button>';
-    var o=shell('enhanceHubOverlay','GROWTH HUB','育成ハブ','「何を強くするか」を最初に選びます',body,'#a78bfa');o.classList.remove('hidden');o.querySelector('#enhCharCard').onclick=openCharacterUpgrade;o.querySelector('#enhWeaponCard').onclick=openWeaponUpgrade;o.querySelector('#enhBack').onclick=back;};
+    var o=shell('enhanceHubOverlay','育成','育成ハブ','「何を強くするか」を最初に選びます',body,'#a78bfa');o.classList.remove('hidden');o.querySelector('#enhCharCard').onclick=openCharacterUpgrade;o.querySelector('#enhWeaponCard').onclick=openWeaponUpgrade;o.querySelector('#enhBack').onclick=back;};
   window.openCharacterUpgrade=function(){initAudio();var c=CHARACTERS[selectedCharIdx]||CHARACTERS[0];var list=CHARACTERS.map(function(x,i){return '<button class="enh-select '+(i===selectedCharIdx?'active':'')+'" data-i="'+i+'">'+avatar(x)+'<span><b>★'+(x.star||1)+' '+esc(cname(x))+'</b><small>Lv.'+(x.level||1)+' / '+(x.maxLvCap||50)+'　'+esc(x.role||'')+'</small></span></button>';}).join('');var bond=Math.floor((c.bond||0)/100),w=WEAPONS.find(function(x){return x.id===c.equippedWeaponId;}),stats=getActiveCharStats();var body='<div class="enh-section"><h3>育成するキャラクター</h3><div class="enh-char-list">'+list+'</div></div><div class="enh-section"><h3>'+avatar(c)+'　★'+(c.star||1)+' '+esc(cname(c))+'</h3><div class="enh-stat"><div>LEVEL<b>Lv.'+c.level+' / '+c.maxLvCap+'</b></div><div>HP<b>'+stats.maxHp+'</b></div><div>ATTACK<b>'+stats.atk+'</b></div><div>親密度<b>Lv.'+bond+'</b></div></div>'+charKitHtml(c)+'<p>専用武器系統：'+esc(getCharacterSeriesName(c))+'</p><p class="enh-note">キャラLv強化：キャラレベルアップ缶を1個消費　／　限界突破：各層の突破石が必要</p><button class="enh-action" id="charLv">🥫 キャラLvを1上げる</button><br><br><button class="enh-action gold" id="charBreak">🌟 限界突破を確認</button></div><div class="enh-section"><h3>名前・画像の準備</h3><div class="enh-row"><input class="enh-input" id="charName" maxlength="24" value="'+esc(c.displayName||c.name)+'"><button class="enh-action green" id="saveCharName">表示名を保存</button></div><p class="enh-note">内部IDは変えず表示名だけ変更します。画像はこのセーブデータに保存され、後から差し替えできます。</p><input class="enh-input" id="charImage" type="file" accept="image/png,image/jpeg,image/webp"></div><button class="enh-action" id="charBack">育成ハブへ戻る</button>';
     var o=shell('characterUpgradeOverlay','CHARACTER GROWTH','キャラクター育成','キャラだけを見て、迷わず強化する画面です',body,'#a78bfa');o.classList.remove('hidden');o.querySelectorAll('.enh-select').forEach(function(b){b.onclick=function(){selectedCharIdx=Number(b.dataset.i)||0;saveData();openCharacterUpgrade();};});o.querySelector('#charLv').onclick=function(){levelUpCharInCenter();openCharacterUpgrade();};o.querySelector('#charBreak').onclick=function(){breakLimitCharInCenter();openCharacterUpgrade();};o.querySelector('#charBack').onclick=openUpgradeCenter;o.querySelector('#saveCharName').onclick=function(){var v=o.querySelector('#charName').value.trim();if(v){c.displayName=v;saveData();showPopup('表示名を保存しました','#34d399',1.5);openCharacterUpgrade();}};o.querySelector('#charImage').onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>8*1024*1024){alert('画像は8MB以下にしてください');e.target.value='';return;}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var cv=document.createElement('canvas'),cx=cv.getContext('2d'),size=160;cv.width=size;cv.height=size;var scale=Math.max(size/im.width,size/im.height),w=im.width*scale,h=im.height*scale;cx.drawImage(im,(size-w)/2,(size-h)/2,w,h);c.imageData=cv.toDataURL('image/webp',.82);saveData();openCharacterUpgrade();};im.src=String(r.result||'');};r.readAsDataURL(f);};};
   window.openWeaponUpgrade=function(){initAudio();var c=CHARACTERS[selectedCharIdx]||CHARACTERS[0],eq=c.equippedWeaponId;var list=WEAPONS.filter(function(w){return w.id!=='bareHands';}).map(function(w){var active=w.id===eq;return '<button class="enh-select '+(active?'active':'')+'" data-id="'+esc(w.id)+'"><span class="enh-avatar">'+(w.creationWeapon?'🧬':'⚔️')+'</span><span><b>★'+(w.star||1)+' '+esc(w.name)+'</b><small>Lv.'+(w.level||1)+' / '+(w.maxLvCap||50)+'　'+esc(getWeaponSeriesName(w))+'</small></span></button>';}).join('');var w=WEAPONS.find(function(x){return x.id===eq;}),body='<div class="enh-section"><h3>装備する武器を選択</h3><div class="enh-weapon-list">'+(list||'<p>武器がありません。武器ガチャやバトル報酬で入手できます。</p>')+'</div></div><div class="enh-section"><h3>現在の装備</h3>'+(w?'<p style="font-size:14px;color:#6ee7b7">★'+w.star+' '+esc(w.name)+'</p><div class="enh-stat"><div>LEVEL<b>Lv.'+w.level+' / '+w.maxLvCap+'</b></div><div>ATTACK<b>+'+(Number(w.atkBonus||0)+(w.level-1)*5)+'</b></div></div><p>適性：'+esc(getWeaponFitLabel(w,c))+'</p><button class="enh-action green" id="weaponLv">⬆ 武器Lvを1上げる（40G）</button>':'<p>上の一覧から武器を選んで装備してください。</p>')+'</div><div class="enh-section"><h3>武器の見た目段階</h3><p>Lv.10 光彩　／　Lv.25 紋章　／　Lv.40 オーラ　／　Lv.50 極・覚醒</p></div><button class="enh-action" id="weaponBack">育成ハブへ戻る</button>';
@@ -4489,9 +4489,9 @@ body.home-new #startOverlay .home-content-shell,body.home-new #homeSettingsBtn{d
     cards.forEach(function(c){if(!c.parentNode)so.insertBefore(c,so.querySelector('.danger-zone')||so.lastElementChild);});
     var dz=so.querySelector('.danger-zone');if(dz){var safe=cards[3];safe.appendChild(dz);}
   }
-  var notices=[['⚔ v4.2.0 戦闘画面を一新','敵とHPを大きく表示し、消したラインが敵に飛んで当たるようになりました。回復は「次に消した列だけ」に変わり、自動で攻撃に戻ります。勝ったら次の敵へ直行、負けても報酬がもらえます。'],['🌐 v4.1.0 オンライン対戦','番号を伝えるだけで、離れた友だちと1対1で戦えます。キャラの強さは関係ありません。日替わり報酬（実績の画面）と、長く遊ぶ人向けの実績7個も追加しました。'],['⚡ v3.6.0','敵の大技をラインを消して止める「ブレイク」、数戦ごとに3枚から選ぶ「時の加護」、章ボス5体の「第二形態」を追加しました。くわしくは辞典をどうぞ。'],['⚔ v3.4.0','敵50体に絵・セリフ・特殊攻撃を追加。攻撃直前のライン消しでガード、Tスピンで反撃できます。回復量2倍、攻撃と回復の切り替えボーナス、層や敵の残りHPで変わる落下速度、ステージごとの★評価、難易度ごとの報酬と限定キャラを追加。'],['🛡 v3.4.1','第2層からの敵を強化。推奨レベルならすぐに終わらず、特殊攻撃への対処が必要な戦いになります。推奨レベルを超えると、これまでどおり速く倒せます。'],['🌟 v3.3.0','時空戦士50人を、名前・絵・個性・固有技を持つ18人に一新（持っていた人は自動で引き継ぎ）。遺物5種・ミラーウォール・フォーチュンラインの効果を実装。創造合成は失敗するほど成功率UP。無限系3モードを「時空の塔」に統合し、日替わりミッションと週替わりボスを追加。はじめての人は、進むごとに機能が解放されます。'],['🎨 v3.2.8','全画面の文字の大きさ・配置・はみ出し、戦闘画面とバトル開始演出を見やすくしました。敵を遅らせる技・道具が逆に攻撃を早めていた不具合も直しました。'],['🧪 v3.2.7','進行が保存されないことがある不具合、スマホ操作、HOLDとブロック固定の不具合などを修正しました。'],['🧪 v3.2.5','設定画面の表示とホーム画面の入場演出を改善しました。'],['💾 セーブ引き継ぎ','レベル、操作設定、ホームデザインなどをバックアップから引き継げます。'],['📢 お知らせ','今後も遊びやすさ、演出、保存機能を中心に改善していきます。']];
+  var notices=[['🤖 v4.3.0 CPU対戦と新しいホーム','オンライン対戦と同じルールで、6人のCPUと戦えます。ホームは4つのタブになり、ステージは地図から選べます。'],['⚔ v4.2.0 戦闘画面を一新','敵とHPを大きく表示し、消したラインが敵に飛んで当たるようになりました。回復は「次に消した列だけ」に変わり、自動で攻撃に戻ります。勝ったら次の敵へ直行、負けても報酬がもらえます。'],['🌐 v4.1.0 オンライン対戦','番号を伝えるだけで、離れた友だちと1対1で戦えます。キャラの強さは関係ありません。日替わり報酬（実績の画面）と、長く遊ぶ人向けの実績7個も追加しました。'],['⚡ v3.6.0','敵の大技をラインを消して止める「ブレイク」、数戦ごとに3枚から選ぶ「時の加護」、章ボス5体の「第二形態」を追加しました。くわしくは辞典をどうぞ。'],['⚔ v3.4.0','敵50体に絵・セリフ・特殊攻撃を追加。攻撃直前のライン消しでガード、Tスピンで反撃できます。回復量2倍、攻撃と回復の切り替えボーナス、層や敵の残りHPで変わる落下速度、ステージごとの★評価、難易度ごとの報酬と限定キャラを追加。'],['🛡 v3.4.1','第2層からの敵を強化。推奨レベルならすぐに終わらず、特殊攻撃への対処が必要な戦いになります。推奨レベルを超えると、これまでどおり速く倒せます。'],['🌟 v3.3.0','時空戦士50人を、名前・絵・個性・固有技を持つ18人に一新（持っていた人は自動で引き継ぎ）。遺物5種・ミラーウォール・フォーチュンラインの効果を実装。創造合成は失敗するほど成功率UP。無限系3モードを「時空の塔」に統合し、日替わりミッションと週替わりボスを追加。はじめての人は、進むごとに機能が解放されます。'],['🎨 v3.2.8','全画面の文字の大きさ・配置・はみ出し、戦闘画面とバトル開始演出を見やすくしました。敵を遅らせる技・道具が逆に攻撃を早めていた不具合も直しました。'],['🧪 v3.2.7','進行が保存されないことがある不具合、スマホ操作、HOLDとブロック固定の不具合などを修正しました。'],['🧪 v3.2.5','設定画面の表示とホーム画面の入場演出を改善しました。'],['💾 セーブ引き継ぎ','レベル、操作設定、ホームデザインなどをバックアップから引き継げます。'],['📢 お知らせ','今後も遊びやすさ、演出、保存機能を中心に改善していきます。']];
   window.openNotices=function(){var o=document.getElementById('noticeOverlay');if(!o){o=document.createElement('div');o.id='noticeOverlay';o.className='overlay';o.style.zIndex=65;document.getElementById('gameContainer').appendChild(o);}o.innerHTML='<div style="width:min(500px,92vw);padding:18px 14px"><div class="title-text" style="font-size:22px;color:#fde68a">📢 お知らせ</div>'+notices.map(function(n){return '<div class="v306-settings-card"><b style="color:#fde68a">'+n[0]+'</b><p class="v306-settings-desc" style="font-size:11px;color:#e2e8f0">'+n[1]+'</p></div>';}).join('')+'<button class="menu-btn" style="width:190px;margin:10px auto;display:block" onclick="openHome()">ホームへ戻る</button></div>';document.querySelectorAll('.overlay').forEach(function(x){x.classList.add('hidden');});o.classList.remove('hidden');};
-  var home=document.getElementById('startOverlay');if(home&&!document.getElementById('homeNotice')){var n=document.createElement('div');n.id='homeNotice';n.innerHTML='<b>📢 お知らせ　v4.2.0</b><small>最初の戦闘と戦闘画面を作り直し！</small>';n.onclick=openNotices;var anchor=home.querySelector('.home-brand-head')||home.firstElementChild;if(anchor)anchor.insertAdjacentElement('afterend',n);}
+  var home=document.getElementById('startOverlay');if(home&&!document.getElementById('homeNotice')){var n=document.createElement('div');n.id='homeNotice';n.innerHTML='<b>📢 お知らせ　v4.3.0</b><small>CPU対戦とステージマップを追加！</small>';n.onclick=openNotices;var anchor=home.querySelector('.home-brand-head')||home.firstElementChild;if(anchor)anchor.insertAdjacentElement('afterend',n);}
 })();
 </script>
 <script>
@@ -7343,10 +7343,10 @@ window.CHRONO_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_03i7TpuTIhPM92QFFVbzHA_
     if(B){m.a=B.atk;m.g=B.gar;m.hp=Math.round(playerHp);m.b=boardStr();m.ln=B.lines;m.rn=ren;m.dead=B.dead?1:0;m.ov=B.over||'';if(currentPiece&&!B.over)m.p=[KEYS.indexOf(currentPiece.type),currentPiece.x,currentPiece.y,currentPiece.rotation];}
     return m;}
   function push(now){if(!N||!N.net)return;if(!now){N.dirty=true;return;}N.dirty=false;N.sent=0;N.net.send(pack());}
-  function start(role,room,lan){
-    leave(true);N={role:role,room:room,id:rid(12),peer:'',q:0,rq:0,rd:0,rdy:1,seed:0,ph:'conn',sent:0,quiet:0,wait:0,op:null,lan:lan};var me=N;lobby();
-    N.net=(lan?openLan:openOnline)(room,{
-      open:function(){if(N!==me)return;N.ph='wait';N.wait=0;push(true);lobby();},
+  function start(role,room,lan,mk){
+    leave(true);N={role:role,room:room,id:rid(12),peer:'',q:0,rq:0,rd:0,rdy:1,seed:0,ph:'conn',sent:0,quiet:0,wait:0,op:null,lan:lan,cpu:mk?mk.foe:null};var me=N;if(!mk)lobby();
+    N.net=(mk||(lan?openLan:openOnline))(room,{
+      open:function(){if(N!==me)return;N.ph='wait';N.wait=0;push(true);if(!mk)lobby();},
       room:function(r){if(N===me){N.room=r;}},
       left:function(){if(N===me)peerLeft();},
       fail:function(t){if(N===me||!N){leave(true);lobby(t);}},
@@ -7417,7 +7417,7 @@ window.CHRONO_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_03i7TpuTIhPM92QFFVbzHA_
   var _gn=getNextPieceType;window.getNextPieceType=function(){if(!B)return _gn.apply(this,arguments);if(!B.bag.length){B.bag=KEYS.slice();for(var i=6;i>0;i--){var j=Math.floor(B.rnd()*(i+1)),t=B.bag[i];B.bag[i]=B.bag[j];B.bag[j]=t;}}return B.bag.pop();};
   var _ss=window.__soloSpeed;window.__soloSpeed=function(){if(!B)return _ss?_ss.apply(this,arguments):1000;return still()?1e12:stage().g;};
   ['playerMove','playerRotate','playerSoftDrop','playerHardDrop','executeHold'].forEach(function(k){var f=window[k];if(typeof f!=='function')return;window[k]=function(){if(B&&still())return;var r=f.apply(this,arguments);if(B)push();return r;};});
-  [['triggerSkill','技'],['triggerActiveItem','道具'],['activateSupport','援護'],['activateUltimate','必殺技'],['activateSuperUltimate','超必殺技']].forEach(function(k){var f=window[k[0]];if(typeof f!=='function')return;window[k[0]]=function(){if(B){if(!still())showPopup('オンライン対戦では'+k[1]+'は使えません','#94a3b8',1.3);return;}return f.apply(this,arguments);};});
+  [['triggerSkill','技'],['triggerActiveItem','道具'],['activateSupport','援護'],['activateUltimate','必殺技'],['activateSuperUltimate','超必殺技']].forEach(function(k){var f=window[k[0]];if(typeof f!=='function')return;window[k[0]]=function(){if(B){if(!still())showPopup('対戦では'+k[1]+'は使えません','#94a3b8',1.3);return;}return f.apply(this,arguments);};});
   Object.keys(__trait).forEach(function(k){var f=__trait[k];if(typeof f!=='function')return;__trait[k]=function(a){if(B)return k==='mult'||k==='gold'?1:k==='cost'?a.mp:undefined;return f.apply(this,arguments);};});
   var _sw=__foe.swap;__foe.swap=function(){return B?1:_sw.apply(this,arguments);};
   var _ae=window.addActiveCharExp;if(_ae)window.addActiveCharExp=function(){if(!B)return _ae.apply(this,arguments);};
@@ -7426,11 +7426,11 @@ window.CHRONO_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_03i7TpuTIhPM92QFFVbzHA_
   var gear=$('gearBtn');if(gear){var _g=gear.onclick;gear.onclick=function(){if(N&&N.ph==='play'){quitBox();return;}return _g.apply(this,arguments);};}
   window.addEventListener('keydown',function(e){if(e.key==='Escape'&&N&&N.ph==='play'){e.preventDefault();e.stopImmediatePropagation();quitBox();}},true);
   window.addEventListener('pagehide',function(){if(N&&N.net&&N.peer){var m=pack();m.bye=1;N.net.send(m);}});
-  function quitBox(){if(!playing())return;var q=$('netQuit');if(q){q.remove();return;}q=document.createElement('div');q.id='netQuit';q.innerHTML='<b>降参しますか？</b><small>オンライン対戦は一時停止できません。試合は続いています。</small><div><button>続ける</button><button class="r">降参する</button></div>';document.body.appendChild(q);var b=q.querySelectorAll('button');b[0].onclick=function(){q.remove();};b[1].onclick=function(){q.remove();die();};}
+  function quitBox(){if(!playing())return;var q=$('netQuit');if(q){q.remove();return;}q=document.createElement('div');q.id='netQuit';q.innerHTML='<b>降参しますか？</b><small>'+(N.cpu?'一時停止しています':'オンライン対戦は一時停止できません。試合は続いています。')+'</small><div><button>続ける</button><button class="r">降参する</button></div>';document.body.appendChild(q);var b=q.querySelectorAll('button');b[0].onclick=function(){q.remove();};b[1].onclick=function(){q.remove();die();};}
 
   /* ---------- 時計・再送・切断の見張り（画面が止まっている間は数えない） ---------- */
   var last=performance.now();
-  setInterval(function(){var now=performance.now(),dt=Math.min(600,now-last);last=now;if(!N)return;N.sent+=dt;N.quiet+=dt;N.wait+=dt;
+  setInterval(function(){var now=performance.now(),dt=Math.min(600,now-last);last=now;if(!N)return;if(N.cpu&&B&&N.ph==='play'&&!B.over&&($('netQuit')||document.hidden)){isPaused=true;B.last=now;return;}N.sent+=dt;N.quiet+=dt;N.wait+=dt;
     if(N.ph==='conn'){if(N.wait>15000){leave(true);lobby('サーバーにつながりませんでした。通信環境を確認して、もう一度試してください');}return;}
     if(N.ph==='wait'){if(N.sent>=1500)push(true);if(N.role==='g'&&!N.peer&&N.wait>12000){leave(true);lobby('その番号の部屋が見つかりません。番号と、相手が待っているかを確認してください');}return;}
     if(N.ph==='play'&&B){isPaused=false;
@@ -7444,14 +7444,14 @@ window.CHRONO_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_03i7TpuTIhPM92QFFVbzHA_
   },125);
 
   /* ---------- 結果 ---------- */
-  function record(k){var r=[],g=0,short=!B||B.time<20;if(k==='x')return r;if(k==='w'){S.w++;S.st++;S.bs=Math.max(S.bs,S.st);g=80;if(!short&&S.day!==todayKey()){S.day=todayKey();g+=300;timeStones++;r.push('💎 時空石 +1（今日の初勝利）');}}else if(k==='l'){S.l++;S.st=0;g=30;}else{S.d++;g=40;}if(short){saveData();return ['20秒未満の試合は報酬なし'];}coins+=g;r.unshift('🪙 +'+g+'G');saveData();return r;}
+  function record(k){if(N&&N.cpu)return __cpuDuel.record(k,B);var r=[],g=0,short=!B||B.time<20;if(k==='x')return r;if(k==='w'){S.w++;S.st++;S.bs=Math.max(S.bs,S.st);g=80;if(!short&&S.day!==todayKey()){S.day=todayKey();g+=300;timeStones++;r.push('💎 時空石 +1（今日の初勝利）');}}else if(k==='l'){S.l++;S.st=0;g=30;}else{S.d++;g=40;}if(short){saveData();return ['20秒未満の試合は報酬なし'];}coins+=g;r.unshift('🪙 +'+g+'G');saveData();return r;}
   function finish(k,why){if(!B||B.over)return;B.over=k;var b=B;push(true);gameState=k==='w'?'VICTORY':'GAMEOVER';gameOver=k!=='w';playSound(k==='w'?'levelUp':'gameover');var rw=record(k);N.ph='res';N.quiet=0;
     ['netQuit','netLag','netCount'].forEach(function(i){var e=$(i);if(e)e.remove();});
     var o=layer('netResult'),t={w:'勝利！',l:'敗北…',d:'引き分け',x:'無効試合'}[k];
-    o.innerHTML='<div class="dr-t '+(k==='w'?'w':'')+'">'+t+'</div><div class="dr-s"></div><div class="glass-card dr-b"><div><span>残りHP</span><b>'+Math.round(playerHp)+' 対 '+Math.round(enemyHp)+'</b></div><div><span>消したライン</span><b>'+b.lines+' 対 '+((N.op&&N.op.ln)||0)+'</b></div><div><span>与えた攻撃</span><b>'+b.atk+'</b></div><div><span>最大REN</span><b>'+b.ren+'</b></div><div><span>4ライン消し／Tスピン</span><b>'+b.tet+'／'+b.spin+'</b></div><div><span>通算</span><b>'+S.w+'勝 '+S.l+'敗 '+S.d+'分</b></div><p>'+(rw.join('　')||'通信が切れたため、勝敗は記録されません')+'</p></div><div class="nl-st" id="netRs"></div><div class="dr-a"><div class="menu-btn cta-main" id="netAgain">もう一度対戦</div><div class="menu-btn" id="netEnd">ホームへ</div></div>';
+    o.innerHTML='<div class="dr-t '+(k==='w'?'w':'')+'">'+t+'</div><div class="dr-s"></div><div class="glass-card dr-b"><div><span>残りHP</span><b>'+Math.round(playerHp)+' 対 '+Math.round(enemyHp)+'</b></div><div><span>消したライン</span><b>'+b.lines+' 対 '+((N.op&&N.op.ln)||0)+'</b></div><div><span>与えた攻撃</span><b>'+b.atk+'</b></div><div><span>最大REN</span><b>'+b.ren+'</b></div><div><span>4ライン消し／Tスピン</span><b>'+b.tet+'／'+b.spin+'</b></div><div><span>通算</span><b>'+(N.cpu?__cpuDuel.total():S.w+'勝 '+S.l+'敗 '+S.d+'分')+'</b></div><p>'+(rw.join('　')||'通信が切れたため、勝敗は記録されません')+'</p></div><div class="nl-st" id="netRs"></div><div class="dr-a"><div class="menu-btn cta-main" id="netAgain">もう一度対戦</div><div class="menu-btn" id="netEnd">ホームへ</div></div>';
     o.querySelector('.dr-s').textContent='VS '+N.op.nm+(why?'　'+why:'');show(o);
     $('netAgain').onclick=function(){if(!N||N.gone)return;playSound('btnPress');N.rdy=N.rd+1;push(true);buttons();if(N.role==='h'&&N.op.rdy>N.rd){N.rd++;N.seed=(crypto.getRandomValues(new Uint32Array(1))[0]>>>0)||1;round();}};
-    $('netEnd').onclick=function(){playSound('btnPress');openHome();};buttons();}
+    $('netEnd').onclick=function(){playSound('btnPress');openHome();};if(N.cpu)__cpuDuel.result(o,k);buttons();}
   function buttons(){var a=$('netAgain'),s=$('netRs');if(!a||!N)return;var me=N.rdy>N.rd,op=N.op&&N.op.rdy>N.rd;a.style.display=N.gone?'none':'';a.style.opacity=me?.5:1;s.textContent=N.gone?'相手が退出しました':me?'相手の返事を待っています…':op?'相手が再戦を希望しています！':'';}
 
   /* ---------- ロビー ---------- */
@@ -7462,7 +7462,7 @@ window.CHRONO_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_03i7TpuTIhPM92QFFVbzHA_
     if(N){h+=N.ph==='conn'?'<div class="nl-st">接続しています…</div>':N.role==='h'?'<div class="nl-box"><small>この番号を相手に伝えてください</small><div class="nl-code"></div>'+(N.lan||!link()?'':'<button id="nlShare">招待リンクを送る</button>')+'<div class="nl-st">相手を待っています… 入ってくると自動で始まります</div></div>':'<div class="nl-st">部屋を探しています…</div>';h+='<div class="menu-btn" id="nlCancel" style="width:220px">やめる</div>';}
     else{h+=(msg?'<div class="nl-err"></div>':'')+'<div class="nl-box"><b>① 部屋を作る</b><small>4文字の番号が出ます。相手に伝えて待つだけ</small><button id="nlMake">部屋を作る</button></div><div class="nl-box"><b>② 番号で入る</b><small>相手から聞いた4文字を入力</small><input id="nlRoom" maxlength="'+(lanOk()?8:4)+'" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：AB3K"><button id="nlJoin">参加する</button></div>'
       +(lanOk()?'<label class="nl-lan"><input type="checkbox" id="nlLan"> LANサーバーを使う（同じWi-Fi用）</label>':'')
-      +'<div class="dl-r"><b>ルール</b><p>・HPは2人とも1000。ラインを消すと相手にダメージとお邪魔ブロック</p><p>・4ライン・Tスピン・RENほど強力。お邪魔は消して<b>相殺</b>できる</p><p>・「回復」に切り替えるとHPを回復（お邪魔は送れない）</p><p>・積み上がっても負けではなく、盤面が消えてHP -250</p><p>・1分ごとに攻撃力と速度UP。3分からはHPが減り続ける</p><p>・相手には、プレイヤー名「<span class="nl-nm"></span>」と使用キャラが見えます</p></div><div class="menu-btn" style="width:220px;margin:10px 0 24px" id="nlBack">ホームに戻る</div>';}
+      +'<div class="dl-r"><b>ルール</b><p>・HPは2人とも1000。ラインを消すと相手にダメージとお邪魔ブロック</p><p>・4ライン・Tスピン・RENほど強力。お邪魔は消して<b>相殺</b>できる</p><p>・「♥ 回復」を押すと、次に消した列でHPを回復（お邪魔は送れない）</p><p>・積み上がっても負けではなく、盤面が消えてHP -250</p><p>・1分ごとに攻撃力と速度UP。3分からはHPが減り続ける</p><p>・相手には、プレイヤー名「<span class="nl-nm"></span>」と使用キャラが見えます</p></div><div class="menu-btn" style="width:220px;margin:10px 0 24px" id="nlBack">ホームに戻る</div>';}
     o.innerHTML=h;show(o);var q=function(s){return o.querySelector(s);};
     if(q('.nl-err'))q('.nl-err').textContent=msg;if(q('.nl-nm'))q('.nl-nm').textContent=String(playerName||'PLAYER').slice(0,12);if(q('.nl-code'))q('.nl-code').textContent=N.room;
     if($('nlCancel'))$('nlCancel').onclick=function(){playSound('btnPress');leave(true);lobby();};
@@ -7479,15 +7479,19 @@ window.CHRONO_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_03i7TpuTIhPM92QFFVbzHA_
   function box(x,y,w,h,c){ctx.fillStyle='rgba(8,15,32,.85)';ctx.fillRect(x,y,w,h);ctx.strokeStyle=c;ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1);}
   function mini(ty,x,y,s){var m=TETROMINOES[ty];if(!m)return;ctx.fillStyle=COL[ty].main;var r0=m.findIndex(function(r){return r.some(Boolean);});for(var i=r0;i<m.length;i++)for(var j=0;j<m[i].length;j++)if(m[i][j])ctx.fillRect(x+j*s,y+(i-r0)*s,s-1,s-1);}
   var face={};function img(id){if(!face[id]){var c=CHARACTERS.find(function(z){return z.id===id;});if(!c)return null;face[id]=new Image();face[id].src=charFaceSrc(c);}return face[id].complete&&face[id].naturalWidth?face[id]:null;}
-  function panel(){var x=BOARD_X+BOARD_WIDTH+15,y=BOARD_Y,o=N.op||{},t=Math.floor(B.time),s=stage(),f=img(o.ci);ctx.save();ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textBaseline='alphabetic';
-    box(x,y,34,34,'#a78bfa');if(f)ctx.drawImage(f,x+1,y+1,32,32);ctx.save();ctx.beginPath();ctx.rect(x+38,y,112,34);ctx.clip();txt('相手',x+40,y+12,'#c4b5fd');txt(o.nm||'',x+40,y+28,'#fff','900 13px "Noto Sans JP"');ctx.restore();
-    drawHpBar('enemy',x,y+38,150,17,enemyHp,MAXHP,'#a78bfa','net');txt('あなた',x,y+69,'#6ee7b7');txt(actionToggle==='ATTACK'?'⚔ 攻撃':'♥ 回復',x+150,y+69,actionToggle==='ATTACK'?'#fb7185':'#34d399',null,'right');drawHpBar('player',x,y+73,150,17,playerHp,MAXHP,'#34d399','net');
-    y+=97;box(x,y,54,58,canHold?'#67e8f9':'#475569');txt('HOLD',x+5,y+12,'#bae6fd','900 9px Orbitron');if(holdPiece){ctx.globalAlpha=canHold?1:.4;mini(holdPiece.type,x+8,y+24,10);ctx.globalAlpha=1;}
-    box(x+58,y,92,140,'#38bdf8');txt('NEXT',x+63,y+12,'#bae6fd','900 9px Orbitron');nextPieces.slice(0,5).forEach(function(p,i){mini(p.type,x+74,y+20+i*24,i?9:11);});
-    txt('REN '+ren,x+2,y+76,ren>=3?'#fb923c':'#e2e8f0','900 12px "Noto Sans JP"');txt(Math.floor(t/60)+':'+('0'+t%60).slice(-2),x+2,y+104,t>=180?'#f43f5e':'#e2e8f0','900 17px Orbitron');txt('攻撃×'+s.p,x+2,y+124,s.p>1?'#fde047':'#94a3b8','900 11px "Noto Sans JP"');
-    y+=150;var z=13,bx=x+10;txt('相手の盤面',bx,y+9,'#c4b5fd');if(o.rn>1)txt(o.rn+' REN',x+140,y+9,'#fb923c',null,'right');y+=14;box(bx-1,y-1,z*10+2,z*24+2,'#a78bfa');
+  function panel(){var x=BOARD_X+BOARD_WIDTH+15,y=BOARD_Y,o=N.op||{},t=Math.floor(B.time),s=stage(),cf=N.cpu,f=cf?cf.im:img(o.ci),F='"Noto Sans JP"',now=performance.now();ctx.save();ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textBaseline='alphabetic';
+    function bg(X,Y,w,h){ctx.fillStyle='rgba(30,41,59,.6)';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(X,Y,w,h,7);else ctx.rect(X,Y,w,h);ctx.fill();}
+    bg(x,y,150,48);if(f&&f.complete)ctx.drawImage(f,x+3,y+3,42,42);ctx.save();ctx.beginPath();ctx.rect(x+48,y,102,48);ctx.clip();txt('相手',x+50,y+17,'#cbd5e1','900 12px '+F);ctx.fillStyle='#fff';ctx.font='900 14px '+F;ctx.fillText(cf?cf.n.split(/ |の/).pop():o.nm||'',x+50,y+37,98);ctx.restore();
+    drawHpBar('enemy',x,y+52,150,21,Math.min(enemyHp,cf&&cf.hp||MAXHP),cf&&cf.hp||MAXHP,cf?cf.c:'#a78bfa','net');
+    y+=82;bg(x,y,54,62);txt('HOLD',x+27,y+13,'#94a3b8','900 10.5px '+F,'center');if(holdPiece){ctx.globalAlpha=canHold?1:.35;mini(holdPiece.type,x+8,y+26,10);ctx.globalAlpha=1;}
+    bg(x+60,y,90,126);txt('次',x+67,y+15,'#94a3b8','900 11px '+F);if(window.__nextHiddenUntil>now)txt('見えない！',x+105,y+68,'#22d3ee','900 14px '+F,'center');else nextPieces.slice(0,4).forEach(function(p,i){ctx.globalAlpha=i?.75:1;mini(p.type,x+(i?80:74),y+[20,54,79,103][i],i?9:14);});ctx.globalAlpha=1;
+    if(ren>1){txt(''+ren,x+27,y+97,ren>=5?'#fb923c':'#fde047','900 28px '+F,'center');txt('REN',x+27,y+113,'#fde047','900 11px '+F,'center');}
+    y+=145;var low=playerHp<MAXHP*.4;txt('あなた',x,y,low?'#fda4af':'#cbd5e1','900 13px '+F);if(actionToggle!=='ATTACK')txt('♥ 次で回復',x+150,y,'#34d399','900 12.5px '+F,'right');drawHpBar('player',x,y+6,150,24,playerHp,MAXHP,'#34d399','net');
+    y+=52;txt(Math.floor(t/60)+':'+('0'+t%60).slice(-2),x,y,t>=180?'#f43f5e':'#e2e8f0','900 17px '+F);txt(t>=180?'HP減少中':'攻撃 '+s.p+'倍',x+150,y,s.p>1?'#fde047':'#94a3b8','900 13px '+F,'right');
+    y+=10;var z=12,bx=x+15;ctx.fillStyle='rgba(2,6,23,.85)';ctx.fillRect(bx-2,y-1,z*10+3,z*24+2);ctx.strokeStyle='#475569';ctx.strokeRect(bx-2,y-1,z*10+3,z*24+2);
     if(o.b)for(var r=0;r<24;r++)for(var c=0;c<10;c++){var v=+o.b[r*10+c];if(v){ctx.fillStyle=v===8?'#64748b':COL[KEYS[v-1]].main;ctx.fillRect(bx+c*z,y+r*z,z-1,z-1);}}
-    if(o.p&&KEYS[o.p[0]]){var m=TETROMINOES[KEYS[o.p[0]]];for(var k=0;k<(o.p[3]&3);k++)m=rotateMatrix(m,1);ctx.fillStyle=COL[KEYS[o.p[0]]].main;ctx.globalAlpha=.75;m.forEach(function(R,i){R.forEach(function(V,j){var X=o.p[1]+j,Y=o.p[2]+i;if(V&&X>=0&&X<10&&Y>=0&&Y<24)ctx.fillRect(bx+X*z,y+Y*z,z-1,z-1);});});ctx.globalAlpha=1;}
+    if(o.p&&KEYS[o.p[0]]){var m=TETROMINOES[KEYS[o.p[0]]];for(var k=0;k<(o.p[3]&3);k++)m=rotateMatrix(m,1);ctx.fillStyle=COL[KEYS[o.p[0]]].main;ctx.globalAlpha=.8;m.forEach(function(R,i){R.forEach(function(V,j){var X=o.p[1]+j,Y=o.p[2]+i;if(V&&X>=0&&X<10&&Y>=0&&Y<24)ctx.fillRect(bx+X*z,y+Y*z,z-1,z-1);});});ctx.globalAlpha=1;}
+    if(o.rn>1)txt(o.rn+' REN',bx+60,y+18,'#fb923c','900 13px '+F,'center');
     var g=B.pend;if(g){ctx.fillStyle='#ef4444';ctx.fillRect(BOARD_X-7,BOARD_Y+BOARD_HEIGHT-g*BLOCK_SIZE,6,g*BLOCK_SIZE);}
     ctx.restore();}
   var _dp=drawUIPanel;drawUIPanel=function(){if(B&&N){panel();return;}return _dp.apply(this,arguments);};
@@ -7498,6 +7502,7 @@ window.CHRONO_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_03i7TpuTIhPM92QFFVbzHA_
   var _css=createSaveSnapshot;window.createSaveSnapshot=function(){var d=_css.apply(this,arguments);d.v37=Object.assign({},S);return d;};
   var _aso=applySaveObject;window.applySaveObject=function(i){var r=_aso.apply(this,arguments),o=i&&(i.v37||(i.data&&i.data.v37))||{};['w','l','d','st','bs'].forEach(function(k){S[k]=int(o[k]);});S.day=String(o.day||'').slice(0,20);return r;};
   try{DICTIONARY_ENTRIES.push({c:'バトル用語',t:'オンライン対戦',d:'4文字の番号を伝えて、離れた相手と1対1で戦います。HPは2人とも1000で、キャラや武器の強さ、技、道具は関係ありません。ラインを消すと相手にダメージとお邪魔が届きます。通信が20秒切れると無効試合です。',k:'通信 対人 マルチ ネット 友達 対戦'});}catch(e){}
+  window.__netRules={power:power,garbage:garbage,stage:stage,start:start};
   window.__netdbg=function(){return {N:N,B:B,S:S};};
   /* 招待リンク（?room=番号）で開いたとき */
   var inv=/[?&]room=([A-Za-z0-9]{4})(?:&|$)/.exec(location.search);if(inv){var open=function(){lobby();$('nlRoom').value=inv[1].toUpperCase();$('nlJoin').textContent=inv[1].toUpperCase()+' に参加する';try{history.replaceState(null,'',location.pathname);}catch(e){}};window.addEventListener('load',function(){setTimeout(open,300);});}
@@ -7534,6 +7539,7 @@ body.b42 #victoryRewards{flex-flow:row wrap!important;justify-content:center;gap
   function int(v){v=Math.floor(Number(v));return v>0?v:0;}
   function versus(){return !!(window.__net||window.__duel||(window.__cpu&&__cpu.on));}
   function battle(){return !!enemyMonster&&!trainingMode&&!versus()&&enemyMonster.interval<999999;}
+  function fxOn(){return battle()||!!window.__net;}
   function gidx(w,s){var n=s;for(var i=0;i<w;i++)n+=WORLDS[i].stages.length;return n;}
   function pos(g){for(var w=0;w<WORLDS.length;w++){if(g<WORLDS[w].stages.length)return [w,g];g-=WORLDS[w].stages.length;}return null;}
   function story(){return gameMode==='story'&&!trainingMode&&!versus();}
@@ -7543,12 +7549,12 @@ body.b42 #victoryRewards{flex-flow:row wrap!important;justify-content:center;gap
   var ORDER=['HOLDと左回転','回復','必殺技','技','道具と援護'];
   function open(k){return versus()||trainingMode||adminModeActive||maxUnlockedStageIdx>=k;}
   var GATE=[['btnHold',1],['btnRotL',1],['btnModeHeal',2],['btnUltimate',3],['btnEqSkill1',4],['btnEqSkill2',4],['btnEqItem',5],['btnSupport',5]];
-  function layout(){var v=versus(),b=document.body;b.classList.toggle('b42',!v);
+  function layout(){var nt=!!window.__net,v=!nt&&versus(),b=document.body;b.classList.toggle('b42',!v);
     GATE.forEach(function(g){var e=$(g[0]);if(e)e.classList.toggle('b42-off',!v&&!open(g[1]));});
     var su=$('btnSuperUltimate');if(su)su.classList.toggle('b42-off',!v&&!isSuperUltimateUnlocked());
-    var n=0,h=0;document.querySelectorAll('#touchPanel .control-row').forEach(function(r,i){var any=Array.from(r.children).some(function(e){return !e.classList.contains('b42-off')&&!(!v&&(e.id==='btnPause'||e.id==='btnModeAttack'));});r.classList.toggle('b42-off',!any);if(any){if(i<3)n++;else h=1;}});
+    var n=0,h=0;document.querySelectorAll('#touchPanel .control-row').forEach(function(r,i){var any=Array.from(r.children).some(function(e){return !e.classList.contains('b42-off')&&!(!v&&(e.id==='btnPause'||e.id==='btnModeAttack'))&&!(nt&&/Skill|Item|Support|Ultimate/.test(e.id));});r.classList.toggle('b42-off',!any);if(any){if(i<3)n++;else h=1;}});
     n+=h;if(b.dataset.rows!==String(n)){b.dataset.rows=n;b.style.setProperty('--rows',n);window.dispatchEvent(new Event('resize'));}
-    var heal=$('btnModeHeal'),low=battle()&&gameState==='PLAYING'&&playerHp<calcMaxHp*.4&&actionToggle==='ATTACK';if(heal){heal.classList.toggle('b42-hot',low);heal.classList.toggle('b42-sel',!v&&actionToggle!=='ATTACK');if(coarse){var t=!v&&actionToggle!=='ATTACK'?'♥ 次で回復！':'♥ 回復';if(heal.textContent!==t)heal.textContent=t;}}
+    var heal=$('btnModeHeal'),low=fxOn()&&gameState==='PLAYING'&&playerHp<calcMaxHp*.4&&actionToggle==='ATTACK';if(heal){heal.classList.toggle('b42-hot',low);heal.classList.toggle('b42-sel',!v&&actionToggle!=='ATTACK');if(coarse){var t=!v&&actionToggle!=='ATTACK'?'♥ 次で回復！':'♥ 回復';if(heal.textContent!==t)heal.textContent=t;}}
     var u=$('btnUltimate');if(u){u.classList.toggle('b42-hot',!v&&specialGauge>=100);if(coarse){var x='✦ 必殺技 '+(specialGauge>=100?'OK！':Math.floor(specialGauge)+'%');if(u.textContent!==x)u.textContent=x;}}}
   setInterval(layout,200);
 
@@ -7595,13 +7601,13 @@ body.b42 #victoryRewards{flex-flow:row wrap!important;justify-content:center;gap
   /* ---------- 攻撃の手ごたえ ---------- */
   var PX=BOARD_X+BOARD_WIDTH+15,EX=PX+75,EY=BOARD_Y+66,HY=BOARD_Y+360;
   function fly(x,y,tx,ty,c,s,d){FX.push({x:x,y:y,tx:tx,ty:ty,c:c,s:s,t:now()+(d||0)});if(FX.length>60)FX.shift();}
-  var _dd=dealDamage,acc=0;window.dealDamage=function(){var boss=T&&T.step==='B'&&__foe.n===4,h=enemyHp,a=_dd.apply(this,arguments);if(boss)T.done=1;if(T&&T.done)enemyHp=0;else if(T)enemyHp=Math.max(Math.ceil(enemyMaxHp*.45),enemyHp);if(battle()){acc+=Math.max(0,boss?h:h-enemyHp);}return boss?h:a;};
-  var _cl=clearLines;window.clearLines=function(){if(!battle())return _cl.apply(this,arguments);var ys=[],r,m=actionToggle,h=playerHp;for(r=0;r<board.length;r++)if(board[r].every(function(v){return v!==0;}))ys.push(r);acc=0;var x=_cl.apply(this,arguments),n=ys.length;
+  var _dd=dealDamage,acc=0;window.dealDamage=function(){var boss=T&&T.step==='B'&&__foe.n===4,h=enemyHp,a=_dd.apply(this,arguments);if(boss)T.done=1;if(T&&T.done)enemyHp=0;else if(T)enemyHp=Math.max(Math.ceil(enemyMaxHp*.45),enemyHp);if(fxOn()){acc+=window.__net?a:Math.max(0,boss?h:h-enemyHp);}return boss?h:a;};
+  var _cl=clearLines;window.clearLines=function(){if(!fxOn())return _cl.apply(this,arguments);var ys=[],r,m=actionToggle,h=playerHp;for(r=0;r<board.length;r++)if(board[r].every(function(v){return v!==0;}))ys.push(r);acc=0;var x=_cl.apply(this,arguments),n=ys.length;
     if(n){var atk=m==='ATTACK';if(effectsEnabled)ys.forEach(function(y,i){for(var k=0;k<4;k++)fly(BOARD_X+30+k*60,BOARD_Y+y*BLOCK_SIZE+12,EX+(Math.random()-.5)*50,atk?EY+(Math.random()-.5)*40:HY,atk?['#fde047','#fb923c','#fb7185','#fff'][Math.min(3,n-1)]:'#34d399',4+n,i*45+k*22);});
       if(acc>0)hit={t:now()+(effectsEnabled?300:0),d:acc,at:now()+(effectsEnabled?300:0),n:n};
       if(!atk&&gameState==='PLAYING')actionToggle='ATTACK';}
     tutLock(n);return x;};
-  var _sp=showPopup;window.showPopup=function(t,c,s){if(T)return;if(battle()&&/^(攻撃！ -|⚔ 攻撃モード)/.test(t))return;if(battle()&&t==='♥ 回復モード')t='次に消した列で回復！';return _sp.call(this,t,c,s);};
+  var _sp=showPopup;window.showPopup=function(t,c,s){if(T||(window.__net&&/^(連鎖報酬|PERFECT CLEAR|BACK TO BACK)/.test(t)))return;if(fxOn()&&/^(攻撃！ -|⚔ 攻撃モード)/.test(t))return;if(fxOn()&&t==='♥ 回復モード')t='次に消した列で回復！';return _sp.call(this,t,c,s);};
   var _fh=__foe.hit;__foe.hit=function(){var v=_fh.apply(this,arguments);if(battle()&&v>0){foeAtk=now();if(effectsEnabled)for(var i=0;i<7;i++)fly(EX,EY,BOARD_X+BOARD_WIDTH/2+(i-3)*26,BOARD_Y+300+Math.random()*80,'#f43f5e',6,i*16);}return v;};
   function effects(){var t=now();FX=FX.filter(function(f){var p=(t-f.t)/280;if(p<0)return true;if(p>=1)return false;var q=p*p,x=f.x+(f.tx-f.x)*q,y=f.y+(f.ty-f.y)*q-Math.sin(p*3.14)*40;ctx.globalAlpha=1;ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(x,y,f.s*(1-.4*p),0,7);ctx.fill();ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(x-(f.tx-f.x)*.04,y-(f.ty-f.y)*.04,f.s*1.5,0,7);ctx.fill();return true;});ctx.globalAlpha=1;
     if(t-foeAtk<300&&effectsEnabled){ctx.globalAlpha=.3*(1-(t-foeAtk)/300);ctx.fillStyle='#f43f5e';ctx.fillRect(BOARD_X,BOARD_Y,BOARD_WIDTH,BOARD_HEIGHT);ctx.globalAlpha=1;}
@@ -7631,7 +7637,7 @@ body.b42 #victoryRewards{flex-flow:row wrap!important;justify-content:center;gap
     if(low&&open(2)&&actionToggle==='ATTACK'&&Math.floor(n/350)%2){box(x,y-9,150,26,'#34d399','rgba(6,78,59,.8)');t(touchUIEnabled?'ピンチ！ ♥で回復':'ピンチ！ [X]で回復',x+75,y+9,'#a7f3d0',13,'center',142);}
     if(!touchUIEnabled){y+=32;var K=[];if(open(2))K.push('[X] 回復');if(open(3))K.push('['+formatHudKey(keyBinds.ultimate)+'] 必殺技');if(open(4))K.push('['+formatHudKey(keyBinds.eqSkill1)+'] '+hudSkillName(equippedSkillIds[0]),'['+formatHudKey(keyBinds.eqSkill2)+'] '+(equippedSkillIds[1]?hudSkillName(equippedSkillIds[1]):'なし'));if(open(5))K.push('['+formatHudKey(keyBinds.eqActiveItem)+'] '+hudItemName(equippedActiveItemId)+(activeItemUsed?'（済）':''));K.forEach(function(s,i){if(y+i*16<BOARD_Y+566)t(s,x,y+i*16,'#94a3b8',11.5);});}
     ctx.restore();return true;};
-  var _dp=drawUIPanel;drawUIPanel=function(){var r=_dp.apply(this,arguments);if(battle()){ctx.save();ctx.shadowBlur=0;ctx.textBaseline='alphabetic';effects();ctx.restore();}return r;};
+  var _dp=drawUIPanel;drawUIPanel=function(){var r=_dp.apply(this,arguments);if(fxOn()){EY=BOARD_Y+(window.__net?40:66);HY=BOARD_Y+(window.__net?245:360);ctx.save();ctx.shadowBlur=0;ctx.textBaseline='alphabetic';effects();ctx.restore();}return r;};
 
   /* ---------- 勝ったら次の敵へ直行 ---------- */
   var go=false,home=false,vb=$('victoryOverlay'),vr=vb.lastElementChild,vOld=vr.innerHTML;
@@ -7657,6 +7663,161 @@ body.b42 #victoryRewards{flex-flow:row wrap!important;justify-content:center;gap
   var _css=createSaveSnapshot;window.createSaveSnapshot=function(){var d=_css.apply(this,arguments);d.v38=Object.assign({},S);return d;};
   var _aso=applySaveObject;window.applySaveObject=function(i){var r=_aso.apply(this,arguments),o=i&&(i.v38||(i.data&&i.data.v38));S=o?{tut:o.tut?1:0,les:Math.min(5,int(o.les)),ls:Number.isInteger(o.ls)?o.ls:-1,ln:Math.min(9,int(o.ln))}:{tut:maxUnlockedStageIdx>0?1:0,les:Math.min(5,maxUnlockedStageIdx),ls:-1,ln:0};return r;};
   window.__v38=function(){return {S:S,T:T};};layout();
+})();
+</script>
+<style id="v430-style">
+/* ---- 共通の見た目：紺の面、強調は緑→青の1色、黄は「いまここ」だけ ---- */
+#home43{display:none}body.home-new #homeNova{display:none!important}body.home-new #home43{position:absolute;inset:0;display:flex;flex-direction:column;background:#0b1222;color:#e2e8f0;font-family:'Noto Sans JP',sans-serif;text-align:left}
+#home43 button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}#home43 button:active{transform:scale(.98)}#home43 button:focus-visible{outline:3px solid #fde047;outline-offset:2px}
+#home43 header,#home43 main,#home43 nav{width:min(560px,100%);margin:0 auto;box-sizing:border-box}
+#home43 header{display:flex;align-items:center;gap:10px;padding:10px 14px 6px}#home43 header>b{flex:1;font:400 19px 'Dela Gothic One','Noto Sans JP',sans-serif;line-height:1.1}#home43 header b small{display:block;margin-top:2px;font:700 10.5px 'Noto Sans JP',sans-serif;color:#94a3b8}#home43 .h-c{font-weight:900;font-size:14px;white-space:nowrap}#home43 header button{width:42px;height:42px;border:1px solid #2b3854;border-radius:12px;background:#151f36;font-size:19px}
+#home43 main{flex:1;min-height:0;overflow-y:auto;padding:6px 14px 14px;display:flex;flex-direction:column;gap:10px}#home43 main>*{flex:none}
+#home43 nav{display:flex;gap:4px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #2b3854;background:#101a2f}#home43 nav button{position:relative;flex:1;padding:7px 0;border:0;border-radius:12px;background:none;color:#94a3b8;font-weight:900;font-size:12.5px}#home43 nav i{display:block;font-style:normal;font-size:21px;line-height:1.25;filter:grayscale(1);opacity:.75}#home43 nav .on{background:#1e2c4d;color:#fff}#home43 nav .on i{filter:none;opacity:1}
+#home43 u{position:absolute;top:3px;right:8px;min-width:19px;padding:1px 5px;box-sizing:border-box;border-radius:10px;background:#ef4444;color:#fff;font:900 11.5px/1.5 sans-serif;text-decoration:none;text-align:center}
+.h-me{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border:1px solid #2b3854;border-radius:16px;background:#151f36;text-align:left}.h-me img{width:48px;height:48px;border-radius:12px;background:#0b1222}.h-me span{flex:1;min-width:0}.h-me b{display:block;font-size:15.5px}.h-me small{font-size:12.5px;font-weight:700;color:#a9b7cc}.h-me em{font:900 23px sans-serif;text-align:center}.h-me em small{display:block;font-size:11px}.h-me.big img{width:84px;height:84px}.h-me.big b{font-size:18px}.h-me.big small{font-size:13.5px;line-height:1.7}.h-me.big{padding:14px}
+.h-map{padding:8px 8px 10px;border:1px solid #2b3854;border-radius:18px;background:radial-gradient(120% 90% at 50% 0,color-mix(in srgb,var(--w) 20%,transparent),transparent 70%),#111a30}.h-w{display:flex;align-items:center}.h-w button{width:44px;height:40px;border:0;background:none;font-size:28px;line-height:1}.h-w button:disabled{opacity:.2}.h-w span{flex:1;text-align:center}.h-w b{font-size:14.5px}.h-w small{display:block;color:#fde047;font-size:12px;font-weight:900}
+.h-p{position:relative;height:208px}.h-p svg{position:absolute;inset:0;width:100%;height:100%}.h-p polyline{fill:none;stroke:var(--w);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 9;opacity:.7;vector-effect:non-scaling-stroke}
+.h-n{position:absolute;width:60px;height:86px;margin:-43px 0 0 -30px;padding:0;border:0;background:none;text-align:center}.h-n img{display:block;width:46px;height:46px;margin:0 auto 1px;padding:4px;box-sizing:content-box;border:2px solid #3a4a6b;border-radius:50%;background:#0f1830}.h-n b{display:inline;font-size:12px}.h-n small{display:block;height:12px;font-size:10.5px;line-height:12px;color:#fde047;letter-spacing:-1px}.h-n s{color:#3a4a6b;text-decoration:none}.h-n.mid img{border-color:#fb923c}.h-n.boss img{border-color:#f43f5e;background:#2a1022}.h-n.lk b{color:#71819e}.h-n.lk img{padding:4px;border-color:#26324c;background:#0f1830}.h-n.lk:not(.boss):not(.mid) img{filter:saturate(0) brightness(.42)}.h-n.lk.mid img,.h-n.lk.boss img{filter:saturate(.5) brightness(.6)}.h-n.on img{border-color:#fff;background:#24345c}.h-n.now img{border-color:#fde047;animation:h43p 1s ease-in-out infinite alternate}@keyframes h43p{to{box-shadow:0 0 0 5px rgba(253,224,71,.28)}}
+.h-go{display:flex;align-items:center;gap:10px;width:100%;min-height:74px;padding:8px 14px;border:0;border-radius:18px;background:linear-gradient(135deg,#059669,#2563eb);box-shadow:0 5px 0 #12336f;text-align:left}.h-go img{width:54px;height:54px}.h-go span{flex:1;min-width:0}.h-go small{display:block;font-size:12px;font-weight:700;color:#d1fae5}.h-go b{font-size:16px}.h-go strong{font-size:21px;white-space:nowrap}
+.h-row{display:flex;gap:8px}.h-row button{position:relative;flex:1;padding:12px 2px;border:1px solid #2b3854;border-radius:12px;background:#151f36;font-weight:900;font-size:12.5px;white-space:nowrap}#home43 .h-row u{top:-7px;right:-3px}.h-ng{margin:0;text-align:center;font-size:12.5px;font-weight:700;color:#a9b7cc}
+#home43 h3{margin:6px 2px 0;font-size:14px;color:#a9b7cc}.h-g{display:grid;grid-template-columns:1fr 1fr;gap:9px}.h-g.one{grid-template-columns:1fr}.h-t{position:relative;display:flex;align-items:center;gap:10px;min-height:60px;padding:9px 12px;border:1px solid #2b3854;border-radius:14px;background:#151f36;text-align:left}.h-t i{font-style:normal;font-size:23px}.h-t b{display:block;font-size:14px}.h-t small{display:block;font-size:11.5px;font-weight:700;color:#a9b7cc}.h-t.lk{background:#111a2e;color:#8b9ab5}.h-t.lk small{color:#8b9ab5}.h-t.lk i{opacity:.6}.h-g.one .h-t{min-height:68px}.h-g.one b{font-size:16px}
+.h-cpu,.h-net{width:100%;padding:13px 14px;border:0;border-radius:18px;text-align:center}.h-cpu{background:linear-gradient(135deg,#059669,#2563eb);box-shadow:0 5px 0 #12336f}.h-cpu div{display:flex;justify-content:center;gap:5px}.h-cpu img{width:44px;height:44px}.h-cpu .lk{filter:brightness(0) opacity(.5)}.h-cpu .nx{transform:scale(1.18)}.h-cpu b,.h-net b{display:block;margin-top:5px;font-size:21px}.h-cpu small,.h-net small{font-size:13px;font-weight:700}.h-net{border:1px solid #3c5286;background:#1b2947}.h-net b{margin-top:0;font-size:18px}
+.h-toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);padding:10px 18px;border-radius:12px;background:#fde047;color:#111827;font-weight:900;font-size:14px;white-space:nowrap}
+@media (min-width:900px) and (min-height:720px){#home43 main{justify-content:center;gap:13px}.h-p{height:250px}.h-n img{width:56px;height:56px}.h-n{width:72px;margin-left:-36px;height:98px;margin-top:-49px}}
+#home43 .h-l,#home43 .h-r{display:flex;flex-direction:column;gap:10px}
+@media (max-height:480px) and (orientation:landscape){#home43 main[data-t=go]{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;align-content:start}.h-map{grid-row:1/3;padding:2px 6px 4px}.h-p{height:204px}.h-l{grid-column:2;grid-row:1}.h-r{grid-column:2;grid-row:2}.h-r .h-row{flex-wrap:wrap}.h-go{min-height:64px}.h-go img{width:40px;height:40px}.h-go strong{font-size:17px}.h-go b{font-size:14px}.h-me img{width:36px;height:36px}#home43 header{padding:4px 14px 2px}#home43 .h-ng{display:none}#home43 header,#home43 main,#home43 nav{width:min(760px,100%)}#home43 nav i{display:inline;font-size:16px;margin-right:5px}#home43 nav{padding:4px 10px}}
+/* CPU対戦 */
+.cd-list{width:min(430px,94vw);display:flex;flex-direction:column;gap:9px;margin-bottom:14px}.cd-foe{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:1px solid #2b3854;border-radius:16px;background:#151f36;color:#e2e8f0;font-family:inherit;text-align:left;cursor:pointer}.cd-foe img{width:56px;height:56px}.cd-foe span{flex:1;min-width:0}.cd-foe small{font-size:11.5px;font-weight:900;color:var(--c)}.cd-foe b{display:block;font-size:16px}.cd-foe em{font-style:normal;font-size:12px;color:#a9b7cc}.cd-foe i{font:900 12px/1.5 'Noto Sans JP',sans-serif;color:#fde047;text-align:right;white-space:nowrap}.cd-foe.nx{border:2px solid #fde047;background:#1e2c4d}.cd-foe.lk{cursor:default;background:#111a2e}.cd-foe.lk b,.cd-foe.lk em,.cd-foe.lk small{color:#8b9ab5}.cd-foe.lk img{filter:brightness(0) invert(.32)}
+.cd-say{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 8px;font-weight:900;font-size:14px}.cd-say img{width:52px;height:52px}#netCount em{display:block;margin-top:6px;font-style:normal;font-size:16px}#netResult .dr-a{flex-wrap:wrap;justify-content:center}#cdNext{width:min(330px,88vw)!important}
+/* ほかの画面も同じ面と色にそろえる */
+.menu-btn:not(.cta-main){border:1px solid #3a4a6b!important;background:#1a2540!important;color:#e8eefb!important;box-shadow:0 3px 0 #0a1020!important}.cta-main{border:0!important;background:linear-gradient(135deg,#059669,#2563eb)!important;box-shadow:0 4px 0 #12336f!important}
+.title-text{color:#f1f5f9!important;text-shadow:none!important}.glass-card{border:1px solid #2b3854!important;background:#151f36!important;box-shadow:none!important}
+.hub-card,.nl-box{border:1px solid #2b3854!important;background:#151f36!important;box-shadow:none!important}.nl-box button{background:linear-gradient(135deg,#059669,#2563eb)!important}
+.stage-card:not(.next-stage){border:1px solid #2b3854!important;background:#151f36!important;box-shadow:none!important}.stage-card.boss-stage{border-color:#f43f5e!important}.stage-card.mid-stage{border-color:#fb923c!important}.stage-card.next-stage{border:2px solid #fde047!important;outline:0!important;background:#1e2c4d!important}
+#titleOverlay .title-logo span{-webkit-text-fill-color:#c4b5fd;color:#c4b5fd;text-shadow:none;-webkit-text-stroke:0;font:900 22px 'Noto Sans JP',sans-serif;letter-spacing:6px}
+.menu-btn[onclick^="startTower"],.menu-btn[onclick^="startWeekly"]{border:0!important;background:linear-gradient(135deg,#059669,#2563eb)!important;box-shadow:0 4px 0 #12336f!important}
+</style>
+<script>
+/* ===== v4.3.0: CPU対戦（オンライン対戦と同じルール） ===== */
+(function(){
+  'use strict';
+  var $=function(i){return document.getElementById(i);},KEYS=['I','J','L','O','S','T','Z'],W=10,H=24,R=window.__netRules,S={win:{},w:0,l:0,st:0,bs:0},cur=null;
+  function int(v,m){v=Math.floor(Number(v));return v>0?Math.min(v,m||1e9):0;}
+  /* pps:1秒に置く数 miss:悪手の割合 atk:攻撃の倍率 gar:お邪魔の倍率 d:先読みの手数 */
+  var FOES=[
+   {id:'pico',n:'見習いロボ ピコ',k:'robot',c:'#34d399',t:'はじめての相手',s:'のんびり積む。HP600のハンデつき。',hp:600,pps:.42,miss:.4,atk:.5,gar:0,d:1,hi:'よ、よろしくお願いします！',win:'やった、ボク勝てました！',lose:'つ、強い…勉強になりました！',g:300,j:1},
+   {id:'haya',n:'疾風のハヤテ',k:'beast',c:'#fbbf24',t:'スピード自慢',s:'手数で押す。HP800のハンデつき。',hp:800,pps:.8,miss:.3,atk:.6,gar:.4,d:1,taste:function(n){return n===4?-9:n?2.5:0;},hi:'おっそい！ ついてこれる？',win:'スピードが違うんだよね！',lose:'ボクより速いなんて、反則だろ！',g:500,j:1},
+   {id:'gantz',n:'砲台のガンツ',k:'tank',c:'#a3a3a3',t:'一撃必殺',s:'じっくり積んで4列消しを撃つ。お邪魔は相殺しよう。',pps:.7,miss:.05,atk:.75,gar:1,d:2,well:1,taste:function(n){return n===4?34:n?-9:0;},hi:'装填開始。',win:'火力こそ正義。',lose:'弾切れだ。見事。',g:800,j:2},
+   {id:'mira',n:'幻術師ミラ',k:'mage',c:'#22d3ee',t:'次のブロックを隠す',s:'ときどき「次」の表示を隠してくる。',pps:.85,miss:.06,atk:.8,gar:1,d:2,trick:1,hi:'次に何が来るか、当ててごらんなさい。',win:'全部まぼろしだったのよ。',lose:'あなたには見えていたのね。',g:1200,j:2},
+   {id:'tork',n:'回転王トルク',k:'golem',c:'#e879f9',t:'Tスピンの達人',s:'回転入れの大技を狙う。その前に攻めきれ。',pps:1.05,miss:.03,atk:.85,gar:1,d:3,taste:function(n,sp){return sp&&n?[0,14,40,46][n]:n?-3:0;},hi:'ココデ、回ル！',win:'回転コソ、真理。',lose:'美シイ回転ダッタ。',g:1800,j:3},
+   {id:'zero',n:'王者クロノス・ゼロ',k:'lord',c:'#f43f5e',t:'対戦の王',s:'速さも火力も最強。すべてを出し切れ。',pps:1.3,miss:0,atk:.95,gar:1,d:3,hi:'時は満ちた。来い。',win:'王座はまだ渡せぬ。',lose:'見事だ。新たな王よ。',g:3000,j:5}];
+  function src(f){return 'data:image/svg+xml,'+encodeURIComponent(__art(f.k,f.c)).replace(/'/g,'%27');}
+  FOES.forEach(function(f){f.src=src(f);f.im=new Image();f.im.src=f.src;});
+
+  /* ---------- 思考：置ける場所を全部ためして、数手先までの点で選ぶ ---------- */
+  var SH={};KEYS.forEach(function(t){var m=TETROMINOES[t].map(function(r){return r.slice();}),a=[m];for(var i=1;i<4;i++){m=rotateMatrix(m,1);a.push(m);}SH[t]=a;});
+  function fits(b,m,x,y){for(var i=0;i<m.length;i++)for(var j=0;j<m[i].length;j++)if(m[i][j]){var Y=y+i,X=x+j;if(X<0||X>=W||Y>=H)return false;if(Y>=0&&b[Y][X])return false;}return true;}
+  function put(b,t,m,x,y){var o=b.slice(),v=KEYS.indexOf(t)+1;for(var i=0;i<m.length;i++)for(var j=0;j<m[i].length;j++)if(m[i][j]&&y+i>=0){if(o[y+i]===b[y+i])o[y+i]=b[y+i].slice();o[y+i][x+j]=v;}
+    var k=o.filter(function(r){return r.some(function(c){return !c;});}),n=H-k.length;while(k.length<H)k.unshift(new Array(W).fill(0));return [k,n];}
+  function sx(t){return Math.floor((W-SH[t][0][0].length)/2);}
+  function cands(b,t){var out=[],s=SH[t],x0=sx(t);if(!fits(b,s[0],x0,0))return out;
+    for(var r=0;r<(t==='O'?1:4);r++){if(!fits(b,s[r],x0,0))continue;var lo=x0,hi=x0;while(fits(b,s[r],lo-1,0))lo--;while(fits(b,s[r],hi+1,0))hi++;
+      for(var x=lo;x<=hi;x++){var y=0;while(fits(b,s[r],x,y+1))y++;var z=put(b,t,s[r],x,y);out.push({b:z[0],n:z[1],sp:false,r:r,x:x,y:y});
+        if(t==='T')[1,3].forEach(function(d){var nr=(r+d)%4,K=KICKS_JLSTZ[r+'->'+nr]||[];for(var i=0;i<K.length;i++){var X=x+K[i][0],Y=y-K[i][1];if(!fits(b,s[nr],X,Y))continue;if(!fits(b,s[nr],X,Y+1)){var c=0;[[0,0],[2,0],[0,2],[2,2]].forEach(function(q){var a=X+q[0],e=Y+q[1];if(a<0||a>=W||e>=H||(e>=0&&b[e][a]))c++;});if(c>=3){var w=put(b,t,s[nr],X,Y);if(w[1])out.push({b:w[0],n:w[1],sp:true,r:nr,x:X,y:Y});}}break;}});}}
+    return out;}
+  function shape(b,f){var agg=0,bump=0,ho=0,max=0,p=0,h8=0;for(var c=0;c<W;c++){var h=0;for(var r=0;r<H;r++){if(b[r][c]){if(!h)h=H-r;}else if(h)ho++;}agg+=h;if(h>max)max=h;if(c&&!(f.well&&c===9&&max<14))bump+=Math.abs(h-p);if(c===8)h8=h;p=h;}
+    return -.48*agg-4.8*ho-.31*bump-.1*max*max-(max>19?120:0)+(f.well&&max<14?Math.min(4,Math.max(0,h8-p))*.9-7*p:0);}
+  function think(C){var f=C.f,seq=[C.cur].concat(C.next(f.d)),beam=[{b:C.b,ren:C.ren,rw:0,root:null}];
+    for(var d=0;d<seq.length;d++){var nx=[];beam.forEach(function(k){cands(k.b,seq[d]).forEach(function(p){var g=p.n?R.garbage(p.n,p.sp,k.ren,false,false)*2.7+(p.n===4?5:0)+p.n*.7+(f.taste?f.taste(p.n,p.sp):0):0,rw=k.rw+g*Math.pow(.96,d);nx.push({b:p.b,ren:p.n?k.ren+1:0,rw:rw,root:k.root||p,v:rw+shape(p.b,f)});});});
+      if(!nx.length)break;nx.sort(function(a,b){return b.v-a.v;});if(!d&&Math.random()<f.miss)return nx[Math.min(nx.length-1,1+Math.floor(Math.random()*7))].root;beam=nx.slice(0,f.d>2?4:2);}
+    return beam[0].root;}
+
+  /* ---------- 対戦相手：通信相手と同じ形のメッセージを返す ---------- */
+  function rng(x){x=x>>>0;return function(){x=(x+0x6D2B79F5)>>>0;var t=Math.imul(x^x>>>15,1|x);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function link(f){var mk=function(room,cb){
+    var C={f:f,rd:0,rdy:1,q:0},me='CPU'+f.id+Math.random().toString(36).slice(2,8),dead=false,last=performance.now(),beat=0,host='';
+    function fresh(sd){var rnd=rng(sd),bag=[],que=[];function one(){if(!bag.length){bag=KEYS.slice();for(var i=6;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=bag[i];bag[i]=bag[j];bag[j]=t;}}return bag.pop();}
+      C.next=function(n){while(que.length<n)que.push(one());return que.slice(0,n);};C.pull=function(){C.next(1);return que.shift();};C.hp=f.hp||1000;C.b=[];for(var i=0;i<H;i++)C.b.push(new Array(W).fill(0));C.a=C.g=C.sa=C.sg=C.pend=C.ln=C.ren=C.drain=0;C.b2b=false;C.dead=false;C.ov='';C.cur=null;C.t=0;C.dur=900;C.hole=0;C.tr=9000;C.on=true;}
+    function emit(){if(dead)return;beat=0;var m={v:1,id:me,to:host,role:'g',q:++C.q,rd:C.rd,rdy:C.rdy,nm:f.n,ci:''};if(C.on){m.a=C.a;m.g=C.g;m.hp=C.hp;m.b=C.b.map(function(r){return r.join('');}).join('');m.ln=C.ln;m.rn=C.ren;m.dead=C.dead?1:0;m.ov=C.ov;if(C.cur&&C.plan)m.p=pose();}cb.msg(m);}
+    function pose(){var p=C.plan,x0=sx(C.cur),k=Math.min(1,C.t/C.dur),turn=k>.3?p.r:0,x=Math.round(x0+(p.x-x0)*Math.min(1,Math.max(0,(k-.3)/.4))),y=k>.7?Math.round(p.y*Math.min(1,(k-.7)/.25)):0;if(!fits(C.b,SH[C.cur][turn],x,y)){x=p.x;y=p.y;turn=p.r;}return [KEYS.indexOf(C.cur),x,y,turn];}
+    function hurt(d){if(C.dead||C.ov)return;C.hp=Math.max(0,C.hp-d);if(C.hp<=0)C.dead=true;}
+    function collapse(){for(var i=0;i<H;i++)C.b[i]=new Array(W).fill(0);C.pend=0;C.ren=0;showPopup('相手の盤面が崩壊！ -250','#34d399',2);hurt(250);}
+    function spawn(){C.cur=C.pull();C.t=0;C.dur=1000/f.pps*(.75+Math.random()*.5);C.plan=think(C);if(!C.plan){C.cur=null;C.dur=900;collapse();}}
+    function lock(){var p=C.plan,n=p.n,sp=p.sp;C.b=p.b.map(function(r){return r.slice();});C.cur=C.plan=null;
+      if(n){C.ln+=n;C.ren++;var big=n===4||sp,b2=big&&C.b2b,pc=!C.b[H-1].some(Boolean);C.b2b=big;C.a+=Math.round((R.power(n,sp,C.ren-1,b2)+(pc?100*R.stage().p:0))*f.atk);
+        var g=R.garbage(n,sp,C.ren-1,b2,pc),c=Math.min(C.pend,g);C.pend-=c;g-=c;g=Math.floor(g*f.gar+Math.random()*(f.gar%1?1:0));C.g+=Math.max(0,g);if(big)showPopup(f.n.split(/ |の/).pop()+'の'+(sp?'Tスピン！':'4列消し！'),f.c,1.5);}
+      else{C.ren=0;var k=Math.min(4,C.pend);if(k){C.pend-=k;if(Math.random()<.5)C.hole=Math.floor(Math.random()*W);for(var i=0;i<k;i++){if(C.b[0].some(Boolean)){collapse();return;}C.b.shift();var r=new Array(W).fill(8);r[C.hole]=0;C.b.push(r);}}}}
+    var iv=setInterval(function(){var now=performance.now(),dt=Math.min(200,now-last);last=now;if(dead)return;beat+=dt;var B=window.__net;
+      if(C.on&&B&&B.go&&!B.over&&!C.dead&&!C.ov&&!isPaused&&!document.hidden){
+        if(B.time>=180){C.drain+=dt;while(C.drain>=1000){C.drain-=1000;hurt(10+Math.floor((B.time-180)/10)*10);}}
+        if(f.trick){C.tr-=dt;if(C.tr<=0){C.tr=14000;window.__nextHiddenUntil=now+4500;showPopup('ミラが「次」を隠した！','#22d3ee',1.6);}}
+        C.t+=dt;if(!C.dead&&C.t>=C.dur){if(C.cur){lock();emit();}if(!C.dead)spawn();}
+        if(C.dead){emit();return;}if(beat>=70)emit();}
+      else if(beat>=800)emit();},25);
+    setTimeout(function(){if(!dead)cb.open();},0);
+    return {send:function(m){if(dead||m.bye)return;host=m.id;var q=false;setTimeout(function(){if(dead)return;
+        if(m.rdy>C.rdy){C.rdy=m.rdy;q=true;}if(m.rd>C.rd){C.rd=m.rd;fresh(m.sd);q=true;}
+        if(C.on&&m.rd===C.rd&&m.a!==undefined){if(m.a>C.sa){hurt(m.a-C.sa);C.sa=m.a;q=true;}if(m.g>C.sg){C.pend=Math.min(20,C.pend+m.g-C.sg);C.sg=m.g;}if(m.dead&&!C.ov){if(!C.dead)C.ov='w';q=true;}}
+        if(q||!C.q)emit();},0);},close:function(){dead=true;clearInterval(iv);}};};mk.foe=f;return mk;}
+
+  /* ---------- 報酬・結果 ---------- */
+  function open(i){return !i||!!S.win[FOES[i-1].id]||adminModeActive;}
+  function nextFoe(){return FOES.find(function(f){return !S.win[f.id];})||FOES[5];}
+  window.__cpuDuel={S:S,foes:FOES,next:nextFoe,link:link,
+    record:function(k,B){var f=cur,r=[],g=0,sh=!B||B.time<20;if(k==='x')return r;if(k==='w'){S.w++;S.st++;S.bs=Math.max(S.bs,S.st);if(!S.win[f.id]){g=f.g;timeStones+=f.j;r.push('💎 時空石 +'+f.j+'（初勝利）');}else if(!sh)g=50+20*FOES.indexOf(f);S.win[f.id]=int(S.win[f.id])+1;}else if(k==='l'){S.l++;S.st=0;if(!sh)g=20;}
+      if(g){coins+=g;r.unshift('🪙 +'+g+'G');}else r.push('20秒未満の試合は報酬なし');saveData();return r;},
+    total:function(){return S.w+'勝 '+S.l+'敗　最大'+S.bs+'連勝';},
+    result:function(o,k){var f=cur,i=FOES.indexOf(f),nx=k==='w'&&FOES[i+1],a=o.querySelector('.dr-a');o.querySelector('.dr-s').insertAdjacentHTML('afterend','<div class="cd-say"><img alt="" src="'+f.src+'"><span>「'+(k==='w'?f.lose:f.win)+'」</span></div>');
+      if(nx){var b=document.createElement('div');b.className='menu-btn cta-main';b.id='cdNext';b.textContent='次の相手：'+nx.n+' ▶';b.onclick=function(){fight(i+1);};a.insertBefore(b,a.firstChild);$('netAgain').classList.remove('cta-main');}
+      $('netEnd').textContent='相手を選ぶ';$('netEnd').onclick=function(){playSound('btnPress');openHome();openCpuDuel();};}};
+  function fight(i){if(!open(i))return;initAudio();playSound('btnPress');cur=FOES[i];window.__nextHiddenUntil=0;R.start('h','CPU',false,link(cur));setTimeout(function(){var s=document.querySelector('#netCount small');if(s)s.insertAdjacentHTML('beforeend','<br><em>「'+cur.hi+'」</em>');},60);}
+  window.startCpuDuel=fight;
+  window.openCpuDuel=function(){var o=$('cpuSel');if(!o){o=document.createElement('div');o.id='cpuSel';o.className='overlay hidden net-layer';$('gameContainer').appendChild(o);}var nx=nextFoe();
+    o.innerHTML='<div class="title-text" style="font-size:24px">🤖 CPU対戦</div><div class="dl-sub">同じ条件での1対1。キャラの強さは関係なし！<br>'+__cpuDuel.total()+'</div><div class="cd-list">'+FOES.map(function(f,i){var ok=open(i),w=int(S.win[f.id]);return '<button class="cd-foe'+(f===nx&&ok?' nx':'')+(ok?'':' lk')+'" data-i="'+i+'" style="--c:'+f.c+'"><img alt="" src="'+f.src+'"><span><small>'+f.t+'</small><b>'+(ok?f.n:'？？？')+'</b><em>'+(ok?f.s:'「'+FOES[i-1].n+'」に勝つと戦える')+'</em></span><i>'+(w?'✔ '+w+'勝':ok?'初勝利<br>🪙'+f.g+'<br>💎'+f.j:'🔒')+'</i></button>';}).join('')+'</div>'
+      +'<div class="dl-r"><b>ルール</b><p>・HPは1000（最初の2人はハンデで少なめ）。列を消すと相手にダメージとお邪魔ブロック</p><p>・4列消し・Tスピン・連続消し（REN）ほど強い。お邪魔は消して<b>相殺</b>できる</p><p>・「♥ 回復」を押すと、次に消した列でHPを回復</p><p>・積み上がっても負けではなく、盤面が消えてHP -250</p><p>・1分ごとに攻撃力と速さが上がる。⚙で一時停止</p></div><div class="menu-btn" style="width:220px;margin:10px 0 24px">ホームに戻る</div>';
+    document.querySelectorAll('.overlay').forEach(function(x){x.classList.add('hidden');});o.classList.remove('hidden');o.scrollTop=0;o.querySelectorAll('.cd-foe').forEach(function(b){b.onclick=function(){fight(+b.dataset.i);};});o.lastElementChild.onclick=function(){openHome();};};
+  var _css=createSaveSnapshot;window.createSaveSnapshot=function(){var d=_css.apply(this,arguments);d.v43=JSON.parse(JSON.stringify(S));return d;};
+  var _aso=applySaveObject;window.applySaveObject=function(i){var r=_aso.apply(this,arguments),o=i&&(i.v43||(i.data&&i.data.v43))||{};S.win={};FOES.forEach(function(f){var n=int(o.win&&o.win[f.id],1e6);if(n)S.win[f.id]=n;});['w','l','st','bs'].forEach(function(k){S[k]=int(o[k],1e6);});if(window.__home43)__home43();return r;};
+  try{DICTIONARY_ENTRIES.push({c:'バトル用語',t:'CPU対戦',d:'オンライン対戦と同じルールで、6人のCPUと1対1で戦います。HPは1000（最初の2人は少なめ）で、キャラや武器の強さは関係ありません。勝つと次の相手が出てきて、初勝利でコインと時空石がもらえます。',k:'コンピューター 対人 練習 対戦'});}catch(e){}
+})();
+
+/* ===== v4.3.0: ホーム（4つのタブとステージマップ） ===== */
+(function(){
+  'use strict';
+  var root=document.getElementById('startOverlay'),H=document.createElement('div'),tab='go',sel=0,wv=0,CT=['#22d3ee','#a78bfa','#f472b6','#fb7185','#fbbf24'];
+  H.id='home43';H.innerHTML='<header><b>テトリス<small>時空の支配者 v4.3.0</small></b><span class="h-c"></span><button data-f="openSettings" aria-label="設定">⚙</button></header><main></main><nav>'+[['go','⚔','冒険'],['vs','🆚','対戦'],['up','💪','強化'],['etc','☰','その他']].map(function(t){return '<button data-t="'+t[0]+'"><i>'+t[1]+'</i>'+t[2]+'</button>';}).join('')+'</nav>';root.appendChild(H);
+  var M=H.querySelector('main');
+  function flat(){var a=[];WORLDS.forEach(function(w,i){w.stages.forEach(function(s,j){a.push([i,j,s]);});});return a;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function lock(fn,n){return typeof window.featureOpen==='function'&&!featureOpen(fn)?(Math.floor((n-1)/10)+1)+'-'+((n-1)%10+1):'';}
+  function tile(ic,nm,sub,fn,n,bd){var k=n?lock(fn,n):'';return '<button class="h-t'+(k?' lk':'')+'" '+(k?'data-k="'+k+'"':'data-f="'+fn+'"')+'><i>'+(k?'🔒':ic)+'</i><span><b>'+nm+'</b>'+(k||sub?'<small>'+(k?k+' クリアで解放':sub)+'</small>':'')+'</span>'+(bd?'<u>'+bd+'</u>':'')+'</button>';}
+  function mail(){try{return getMailboxPending().length;}catch(e){return 0;}}
+  function miss(){var b=document.querySelector('#nvQuick [data-fn="openMissionBoard"] .bd');return b?int(b.textContent):0;}
+  function int(v){v=Math.floor(Number(v));return v>0?v:0;}
+  function bits(w,s){var d=window.__v34&&__v34.stars[w+'-'+s];return [1,2,4].filter(function(b){return d&b;}).length;}
+  function rank(){var e=root.querySelector('.home-rank-badge');return esc((e&&e.textContent||'E−').trim());}
+  function me(big){var c=CHARACTERS[selectedCharIdx];if(!c)return '<button class="h-me" data-f="openPartyMenu"><span><b>キャラを選ぶ</b></span></button>';var st=getActiveCharStats();return '<button class="h-me'+(big?' big':'')+'" data-f="openPartyMenu"><img alt="" src="'+charFaceSrc(c)+'"><span><b>'+esc(c.displayName||c.name)+'</b><small>★'+c.star+'　Lv.'+c.level+(big?'<br>攻撃 '+st.atk+'　HP '+st.maxHp+'　回復 '+st.heal:'　攻撃 '+st.atk+'　HP '+st.maxHp)+'</small></span><em><small>ランク</small>'+rank()+'</em></button>';}
+  function go(){var f=flat(),W=WORLDS[wv],nm=W.worldName.split(/[:：] ?/).pop(),base=0,i;for(i=0;i<wv;i++)base+=WORLDS[i].stages.length;var st=0,pt=[],ns='';
+    W.stages.forEach(function(s,j){var r=Math.floor(j/5),c=j%5,x=10+(r%2?4-c:c)*20,y=r?73:27,g=base+j,ok=g<=maxUnlockedStageIdx||adminRankUnlocked,b=bits(wv,j);st+=b;pt.push(x+','+(y-7));
+      ns+='<button class="h-n'+(ok?'':' lk')+(g===maxUnlockedStageIdx?' now':'')+(g===sel?' on':'')+(s.monster.isBoss?' boss':s.monster.isMidBoss?' mid':'')+'" data-s="'+g+'" '+(ok?'':'disabled')+' style="left:'+x+'%;top:'+y+'%"><img alt="'+esc(s.monster.name)+'" src="'+foeSrc(s.monster)+'"><b>'+(wv+1)+'-'+(j+1)+'</b><small>'+(ok?'★'.repeat(b)+'<s>'+'★'.repeat(3-b)+'</s>':'')+'</small></button>';});
+    var S=f[sel],m=S[2].monster,k=(S[0]+1)+'-'+(S[1]+1),mi=miss(),ma=mail(),ng=window.featureOpen&&[[2,'日替わり','startDailyMode'],[3,'武器の合成','openSynthesis'],[5,'時空の塔','openTower'],[6,'週替わりボス','openWeekly'],[7,'時間制限','startTimeAttack'],[8,'拡張ラボ','openExpansionLab'],[10,'ボスラッシュ','startBossRush'],[20,'やりこみ研究所','openEndgameLab']].find(function(g){return lock(g[2],g[0]);});
+    return '<div class="h-l">'+me()+'</div><section class="h-map" style="--w:'+CT[wv%5]+'"><div class="h-w"><button data-w="-1" '+(wv?'':'disabled')+' aria-label="前の層">‹</button><span><b>第'+(wv+1)+'層　'+esc(nm)+'</b><small>★ '+st+' / '+W.stages.length*3+'</small></span><button data-w="1" '+(wv<WORLDS.length-1?'':'disabled')+' aria-label="次の層">›</button></div><div class="h-p"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="'+pt.join(' ')+'"/></svg>'+ns+'</div></section><div class="h-r">'
+      +'<button class="h-go" data-go="1"><img alt="" src="'+foeSrc(m)+'"><span><small>'+(m.isBoss?'ボス戦 ':m.isMidBoss?'中ボス戦 ':sel===maxUnlockedStageIdx?'次の敵 ':'')+k+'　弱点 '+esc(m.weakness||'なし')+'</small><b>'+esc(m.name)+'</b></span><strong>出撃 ▶</strong></button>'
+      +'<div class="h-row"><button data-f="openMailbox">🎁 プレゼント'+(ma?'<u>'+ma+'</u>':'')+'</button><button data-f="openMissionBoard">📋 ミッション'+(mi?'<u>'+mi+'</u>':'')+'</button><button data-f="openWorldSelect">難易度・一覧</button></div>'+(ng?'<p class="h-ng">🔓 '+lock(ng[2],ng[0])+' クリアで「'+ng[1]+'」が遊べる</p>':'')+'</div>';}
+  function vs(){var D=__cpuDuel,n=D.next(),i=D.foes.indexOf(n),all=!!D.S.win.zero;return '<button class="h-cpu" data-f="openCpuDuel"><div>'+D.foes.map(function(f,j){return '<img alt="" class="'+(D.S.win[f.id]?'won':j===i?'nx':'lk')+'" src="'+f.src+'">';}).join('')+'</div><b>🤖 CPU対戦</b><small>'+(all?'全員に勝利！ 何度でも挑戦できる':'次の相手：'+n.n+'（'+i+' / 6 人に勝利）')+'</small></button><button class="h-net" data-f="openOnlineDuel"><b>🌐 オンライン対戦</b><small>番号を伝えて、友だちと1対1</small></button><h3>いろいろな挑戦</h3><div class="h-g">'
+    +tile('🎮','一人プレイ','敵なしで練習','startPracticeMode')+tile('☀️','日替わり','毎日変わる試練','startDailyMode',2)+tile('🗼','時空の塔','どこまで登れる？','openTower',5)+tile('💎','時空石採掘','時空石を集める','startMiningMode',5)+tile('👑','週替わりボス','豪華報酬の強敵','openWeekly',6)+tile('⏱','時間制限','限られた時間で','startTimeAttack',7)+tile('👹','ボスラッシュ','ボスと連戦','startBossRush',10)+tile('🌌','拡張ラボ','遺物と遠征','openExpansionLab',8)+'</div>';}
+  function up(){return me(true)+'<div class="h-g one">'+tile('💪','強化センター','コインでキャラと武器をレベルアップ','openUpgradeCenter')+tile('🛡️','パーティ編成','キャラ・武器・技・道具を選ぶ','openPartyMenu')+tile('🎰','ガチャ','仲間と武器を増やす','openGachaMenu')+'</div><div class="h-g">'+tile('🔄','交換所','アイテムと交換','openExchangeShop')+tile('⚒','武器の合成','鍛造材を使う','openSynthesis',3)+tile('👤','キャラを見る','くわしい能力','openCharacterViewer')+tile('✦','転生・英雄盤','上級者向け','openRebirthScreen',10)+'</div>';}
+  function etc(){return '<div class="h-g">'+tile('📋','ミッション','','openMissionBoard',0,miss())+tile('🎁','プレゼント','','openMailbox',0,mail())+tile('🏆','実績','','openAchievements')+tile('🏅','ランク・称号','','openStatusProfile')+tile('📜','戦闘記録','','openBattleHistory')+tile('📚','図鑑','','openEncyclopedia')+tile('📘','辞典','','openDictionary')+tile('📖','遊び方','','openTutorial')+tile('♛','やりこみ研究所','','openEndgameLab',20)+tile('💾','セーブ','','openSaveData')+tile('⚙','設定','','openSettings')+tile('ⓘ','クレジット','','openCredits')+(adminRankUnlocked?tile('🛠','管理者','','openAdminConsole'):'')+'</div>';}
+  function draw(keep){try{H.querySelector('.h-c').innerHTML='🪙 '+coins.toLocaleString()+'　💎 '+timeStones;H.querySelectorAll('nav button').forEach(function(b){var on=b.dataset.t===tab;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false');var n=b.dataset.t==='etc'?mail()+miss():0,u=b.querySelector('u');if(u)u.remove();if(n)b.insertAdjacentHTML('beforeend','<u>'+n+'</u>');});
+      var t=M.scrollTop;M.innerHTML={go:go,vs:vs,up:up,etc:etc}[tab]();M.scrollTop=keep?t:0;M.dataset.t=tab;}catch(e){console.error('[home43]',e);}}
+  function reset(){sel=Math.max(0,Math.min(maxUnlockedStageIdx,flat().length-1));wv=flat()[sel][0];}
+  H.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var d=b.dataset;playSound('btnPress');
+    if(d.t){tab=d.t;draw();}else if(d.w){wv=Math.max(0,Math.min(WORLDS.length-1,wv+ +d.w));draw(1);}else if(d.s){sel=+d.s;draw(1);}
+    else if(d.go){var s=flat()[sel];if(!CHARACTERS[selectedCharIdx]){openPartyMenu();return;}isEndlessMode=false;gameMode='story';currentWorldIdx=s[0];currentStageIdx=s[1];root.classList.add('hidden');showStory(s[0],s[1]);}
+    else if(d.k){var p=H.querySelector('.h-toast');if(p)p.remove();p=document.createElement('div');p.className='h-toast';p.textContent=d.k+' をクリアすると遊べます';H.appendChild(p);setTimeout(function(){p.remove();},1600);}
+    else if(d.f&&typeof window[d.f]==='function')window[d.f]();});
+  var _oh=window.openHome;window.openHome=function(){var r=_oh.apply(this,arguments);if(!root.classList.contains('hidden')){reset();setTimeout(draw,0);}return r;};
+  window.__home43=function(t){if(typeof t==='string')tab=t;reset();draw();};reset();draw();
 })();
 </script>
 </body>
